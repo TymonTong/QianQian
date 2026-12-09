@@ -101,6 +101,11 @@ export const expertPosters: Partial<Record<ExpertId, string>> = {
   social: socialPoster,
 }
 
+export const expertVideos: Partial<Record<ExpertId, string>> = {
+  market: `${import.meta.env.BASE_URL}assets/director.webm`,
+  social: `${import.meta.env.BASE_URL}assets/social.webm`,
+}
+
 export const expertDirectory = (
   [
     {

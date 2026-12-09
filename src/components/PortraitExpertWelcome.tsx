@@ -1,5 +1,10 @@
 import { type CSSProperties, type Ref } from "react"
-import { expertAnimations, expertPosters, type Expert } from "@/data/experts"
+import {
+  expertAnimations,
+  expertPosters,
+  expertVideos,
+  type Expert,
+} from "@/data/experts"
 import { ExpertAnimation } from "@/components/ExpertAnimation"
 import { Button } from "@/components/ui/button"
 import { DialogTrigger } from "@/components/ui/dialog"
@@ -35,7 +40,9 @@ export function PortraitExpertWelcome({
         }
       >
         <ExpertAnimation
-          key={`${animation}-${playback}`}
+          key={animation}
+          playback={playback}
+          video={expertVideos[expert.id] ?? expertVideos.market!}
           src={animation}
           poster={expertPosters[expert.id] ?? expertPosters.market!}
           width={160}

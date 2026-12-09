@@ -19,7 +19,3 @@ export function loadExpertAnimation(src: string): Promise<Blob> {
   animations.set(src, pending)
   return pending
 }
-
-export function warmExpertAnimations(sources: string[]) {
-  for (const src of sources) void loadExpertAnimation(src).catch(() => {})
-}

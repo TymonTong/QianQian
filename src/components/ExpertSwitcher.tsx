@@ -3,6 +3,7 @@ import {
   experts,
   expertAnimations,
   expertPosters,
+  expertVideos,
   type Expert,
   type ExpertId,
 } from "@/data/experts"
@@ -36,7 +37,9 @@ function ExpertCardContent({
       >
         {animation ? (
           <ExpertAnimation
-            key={`${expert.id}-${playback}`}
+            key={expert.id}
+            playback={playback}
+            video={expertVideos[expert.id]!}
             src={animation}
             poster={expertPosters[expert.id]!}
             alt=""

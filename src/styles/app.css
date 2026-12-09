@@ -916,7 +916,8 @@ body,
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
-.expert-portrait img {
+.expert-portrait img,
+.expert-portrait video {
   position: absolute;
   top: 5px;
   max-width: none;

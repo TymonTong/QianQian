@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentProps } from "react"
+import { useEffect, useRef, useState, type ComponentProps } from "react"
 import { loadExpertAnimation } from "@/lib/expert-animation"
 
 type Props = Omit<ComponentProps<"img">, "src" | "onLoad" | "onError"> & {
@@ -8,7 +8,7 @@ type Props = Omit<ComponentProps<"img">, "src" | "onLoad" | "onError"> & {
 
 // The tiny poster is bundled with the app, so a slow/failed animation download
 // never leaves a blank character. Mount a new player only for the selected role.
-export function ExpertAnimation({ src, poster, style, ...props }: Props) {
+function WebpAnimation({ src, poster, style, ...props }: Props) {
   const [url, setUrl] = useState<string>()
   const [ready, setReady] = useState(false)
 
@@ -47,6 +47,87 @@ export function ExpertAnimation({ src, poster, style, ...props }: Props) {
           data-expert-animation=""
         />
       )}
+    </>
+  )
+}
+
+type AnimationProps = Props & { video: string; playback: number }
+
+export function ExpertAnimation({ video, playback, ...props }: AnimationProps) {
+  const [fallback, setFallback] = useState(false)
+  return fallback ? (
+    <WebpAnimation key={playback} {...props} />
+  ) : (
+    <TransparentVideo
+      {...props}
+      video={video}
+      playback={playback}
+      onUnsupported={() => setFallback(true)}
+    />
+  )
+}
+
+function TransparentVideo({
+  video,
+  playback,
+  poster,
+  style,
+  className,
+  width,
+  height,
+  onUnsupported,
+}: AnimationProps & { onUnsupported: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const player = ref.current
+    if (!player) return
+    // Replay the buffered media without changing its URL or other players.
+    player.currentTime = 0
+    void player.play().catch(() => {})
+  }, [playback])
+
+  return (
+    <>
+      <img
+        src={poster}
+        alt=""
+        className={className}
+        width={width}
+        height={height}
+        style={{ ...style, visibility: ready ? "hidden" : "visible" }}
+      />
+      <video
+        ref={ref}
+        src={video}
+        className={className}
+        width={width}
+        height={height}
+        style={{ ...style, opacity: ready ? 1 : 0 }}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        data-expert-animation=""
+        onError={onUnsupported}
+        onLoadedData={(event) => {
+          // Fall back to WebP if a browser decodes WebM without transparency.
+          try {
+            const canvas = document.createElement("canvas")
+            canvas.width = canvas.height = 1
+            const context = canvas.getContext("2d")!
+            context.drawImage(event.currentTarget, 0, 0, 1, 1, 0, 0, 1, 1)
+            if (context.getImageData(0, 0, 1, 1).data[3] !== 0) {
+              onUnsupported()
+              return
+            }
+            setReady(true)
+          } catch {
+            onUnsupported()
+          }
+        }}
+      />
     </>
   )
 }

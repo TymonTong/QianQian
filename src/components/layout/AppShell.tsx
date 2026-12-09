@@ -1,8 +1,6 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react"
 import type { Page } from "@/App"
 import { assets } from "@/data/assets"
-import { expertAnimations } from "@/data/experts"
-import { warmExpertAnimations } from "@/lib/expert-animation"
 import { Button } from "@/components/ui/button"
 import {
   SidebarMenu,
@@ -127,18 +125,6 @@ export function AppShell({
                       <SidebarMenuButton
                         className={`menu-item ${target === page ? "current" : ""}`}
                         isActive={target === page}
-                        onPointerEnter={() => {
-                          if (target === "chat" || target === "chat2")
-                            warmExpertAnimations(
-                              Object.values(expertAnimations)
-                            )
-                        }}
-                        onFocus={() => {
-                          if (target === "chat" || target === "chat2")
-                            warmExpertAnimations(
-                              Object.values(expertAnimations)
-                            )
-                        }}
                         render={
                           target ? (
                             <a
