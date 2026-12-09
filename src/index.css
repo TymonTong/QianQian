@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./styles/qianqian.css";
+@import "./styles/fonts-common.css";
 
 @custom-variant dark (&:is(.dark *));
 
