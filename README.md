@@ -1,21 +1,88 @@
-# React + TypeScript + Vite + shadcn/ui
+# 芊芊 AI · 原型 V1
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+可继续开发的 React 前端工程，包含工作台、AI 对话和 AI 对话2三个页面，按 1920px 桌面画布实现。当前使用本地展示数据，尚未接入业务接口，不包含移动端适配。
 
-## Adding components
+## 启动
 
-To add components to your app, run the following command:
+建议 Node.js 22 LTS，最低 20.19。首次安装后可双击「启动预览.cmd」，或执行：
 
-```bash
-npx shadcn@latest add button
+```sh
+npm ci
+npm run dev
 ```
 
-This will place the ui components in the `src/components` directory.
+- 工作台：http://127.0.0.1:5188/
+- AI 对话：http://127.0.0.1:5188/chat
+- AI 对话2：http://127.0.0.1:5188/chat2
+- `npm run build`：类型检查并生成 dist 生产文件。
+- `npm run lint`：检查代码。
+- `npm run preview`：在 5189 端口预览已构建文件。
 
-## Using components
+AI 对话2复用 ChatPage、角色选择弹窗和提示词操作，人物区域使用 PortraitExpertWelcome。默认人物和问候语直接展示，仅提示词保留加载占位。人物区域为160×120px，距背景左侧40px、底部贴齐输入框上沿，使用 director-once.webp：由用户提供的透明 WebP 仅修改循环次数为1，使用海外总监4_1_去背景_320x240_24fps.webp，保留原有320×240画布、79帧及约3.29秒时长，播放后停在末帧。每次进入页面或确认选人时重新播放一轮；社媒运营专家使用 social-once.webp（来源：社媒运营3_1_去背景_320x240_24fps.webp，67帧，约2.79秒），对应浅粉色静态背景和专属问候语；海外市场总监使用浅绿色背景。其他角色暂沿用总监演示人物，角色名称正常切换。
 
-To use the components in your app, import them as follows:
+## 工程基础
 
-```tsx
-import { Button } from "@/components/ui/button"
+React + TypeScript + Vite + Tailwind CSS 4。通过 shadcn 官方 CLI 初始化，使用 **Base UI / Nova / Neutral**；Figma 的 **qianqian** 主题集中定义在 `src/styles/qianqian.css`。
+
+本次初始化和组件安装命令：
+
+```sh
+npx shadcn@4.24.1 init --template vite --base base --preset nova --name qianqian-official --no-monorepo --no-rtl --no-pointer --yes
+npx shadcn@4.24.1 add tabs card input-group badge avatar toggle-group --yes
+npx shadcn@4.24.1 add hover-card --yes
+npx shadcn@4.24.1 add dialog --yes
+npx shadcn@4.24.1 add sidebar --yes
+npx shadcn@4.24.1 add calendar popover chart --yes
+npx shadcn@4.24.1 add radio-group field item --yes
 ```
+
+Button 由初始化流程添加。Input、Textarea 和 Toggle 随依赖组件一起安装。`components.json` 保留 Nova、Neutral 配置，图标使用设计稿导出的 Hugeicons SVG。官方组件源码保留在 `src/components/ui`，没有添加自定义鼠标或键盘焦点补丁。专家 Tabs 的业务调用仅设置文案和列表背景 `bg-border`。
+
+官方说明：[安装](https://ui.shadcn.com/docs/installation)、[CLI](https://ui.shadcn.com/docs/cli)、[Tabs](https://ui.shadcn.com/docs/components/tabs)。
+
+## 开发接入
+
+| 位置 | 用途 |
+| --- | --- |
+| `src/App.tsx` | 页面切换和 History 路由 |
+| `src/pages/DashboardPage.tsx` | 工作台页面 |
+| `src/components/DashboardSkeleton.tsx` | 使用官方 Skeleton 的工作台加载骨架，沿用页面区域尺寸 |
+| `src/components/ChatSkeleton.tsx` | AI 对话的人物卡片、身份、分类及提示词骨架 |
+| `src/pages/ChatPage.tsx` | AI 对话页面 |
+| `src/components/ExpertSwitcher.tsx` | 专家卡片展开、选择、收起及更多角色弹窗 |
+| `src/data/experts.ts` | 五个专家角色、人物素材及裁切参数 |
+| `src/data/chat-prompts.ts` | 日常办公、市场调研、寻找客户三类提示词，每类四项 |
+| `src/data/dashboard-mock.ts` | 稳定的日内模拟采样、周/月/自定义日期、业务汇总与实时图表数据 |
+| `src/components/DateRangeFilter.tsx` | 时间筛选及需确认的日期草稿；业务总览和图表分别使用 |
+| `src/components/DateRangeCalendar.tsx` | 随页面模块加载的官方双月历范围选择，首次打开不展示尺寸不同的占位框 |
+| `src/components/DashboardTrendChart.tsx` | 按需加载的官方 Chart 与 Recharts 折线图 |
+| `src/components/layout/AppShell.tsx` | 公共导航与顶部栏 |
+| `src/components/ui` | CLI 安装的官方组件 |
+| `src/components/artwork` | 设计稿组合插图 |
+| `src/data` | 展示数据和素材引用 |
+| `src/index.css` | 官方 Tailwind、shadcn 样式入口 |
+| `src/styles/qianqian.css` | 品牌颜色、字体及设计变量 |
+| `src/styles/app.css` | 页面布局和已指定的导航动画 |
+| `public/assets`、`public/fonts` | 页面实际使用的本地素材和字体 |
+
+已支持页面切换、Logo 固定的左侧导航滑入、组件自带的 hover 和焦点反馈、输入、Tabs 及提示词分类选中。导航 hover 使用 sidebar 变量。客服、帮助、发送等按钮目前保留组件默认反馈，没有连接业务动作。素材曝光量、询盘总量、线索数量切换会更新真实绘制的曲线、坐标、悬停提示和模拟数值。
+
+业务总览与素材趋势分别持有本区域的日期筛选。本周从周一至当前时间，本月从月初至当前时间，不生成未来数据；日期选择器禁用今天之后的日期。自定义采用官方 Popover + Calendar 双月历，先选择开始/结束日期，确认后才应用；取消、Esc、点击外部均不提交，重新打开恢复已应用范围。单日、跨月均支持。
+
+趋势以每 5 分钟的模拟事件量为基础，单个完整自然日有 288 个采样点，较长范围按相邻采样聚合到最多 480 个点，保留密集涨跌和准确合计。当前未结束的采样区间每 5 秒更新一次，历史记录稳定；单日横轴显示时分，悬停显示日期、时分秒与具体数值。图表使用细折线和 2% 淡色填充，不进行平滑插值或每次刷新重播动画。两个区域选择相同范围时，询盘和线索图表的合计与业务汇总一致。以上仍为模拟数据，并未连接实时服务；接入 API 时替换 dashboard-mock 的记录获取与刷新逻辑，保留组件的日期与指标状态。
+
+后续接入接口时可替换 `src/data` 和页面展示值，再补充对应按钮回调。修改主题优先调整变量，避免覆盖官方组件的选中、hover、focus-visible 等状态。
+
+人物卡片区域悬停时横向展开，鼠标在整排卡片及其间隙内移动时保持展开，移出整个区域后收回。当前选中的角色始终为第一张，其余卡片从它后方展开。点击角色立即开始收起，选中的卡片回到最前方，并更新当前身份；输入草稿保留。键盘可打开选择并用 Esc 收起。展开、收起使用 700ms 缓动，展开时有 45ms 卡片错峰，后排卡片在归位后隐藏。动画参数集中在 `src/styles/app.css` 的 expert-switcher 规则中，并支持系统减少动态效果设置。人物和用量仍为本地展示数据。
+
+对话输入框位于人物卡片上层，保留原生输入组件的聚焦样式。下方光晕直接在原 SVG 内对三个渐变色标添加 8 秒错相循环，不新增覆盖层；原有路径、780×196 画布、透明度与 20px 模糊参数不变。装饰层不接收鼠标事件，系统减少动态效果时显示原静态配色。
+
+侧栏菜单使用官方 SidebarProvider、SidebarMenu、SidebarMenuItem、SidebarMenuButton 组合，已实现的页面导航通过 render 渲染真实链接。现有 240px 布局、配色、Logo 固定和两级导航滑动保留在页面样式中；SidebarMenuButton 源码没有修改。客服和顶部栏中的操作按钮仍使用 Button。
+
+页面外框占满窗口高度，左侧导航及右侧 56px 顶部栏固定，只有 main.page-content 内部滚动；切换页面时内容滚动位置归零。工作台素材趋势区域加高至 480px，图表及骨架占位同步调整。
+
+AI 对话页面也默认演示 800ms 加载：人物、身份、人物问候语、三个提示词分类及四条提示词均展示流光骨架，再以 600ms 交叉渐变出现。输入框一直可编辑，发送按钮在加载期间禁用，输入框白底保持不透明，草稿不因加载完成或切换角色而丢失。接入请求状态时使用 `<ChatPage loading={isPending} />` 替代演示计时。
+
+工作台首次进入或返回时，主体先展示 800ms 骨架屏，灰色占位带 1.6 秒循环流光。加载完成后，骨架和预先挂载的内容以 600ms 交叉淡出、淡入，区域尺寸保持一致；导航和顶部栏始终可用，隐藏内容在加载时不可交互。系统减少动态效果时关闭流光和过渡。这是本地数据的预览延迟，接入真实接口时传入 `<DashboardPage loading={isPending} />` 即可由请求状态控制，不再运行演示计时。
+
+AI 对话2打开角色弹窗时立即清除背景颜色；无论确认、取消、Esc或点击外部关闭，都会重新播放一轮最终角色的动图，并从白色用500ms渐入对应背景颜色。取消不应用角色草稿。人物和文字直接切换，没有淡入淡出，也不进行背景流动。原 AI 对话页的总监和社媒运营专家卡片无论是否选中均使用对应动图，播放一轮后停在末帧；其他角色保留静态图。卡片各自记录重播次数，切换或弹窗确认时仅重播选中人物，另一张卡片保持原播放状态及末帧。两种展示共用 expertAnimations 素材映射，均播放一轮后停末帧。

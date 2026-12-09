@@ -1,21 +1,45 @@
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+import { AppShell } from "./components/layout/AppShell"
+import { DashboardPage } from "./pages/DashboardPage"
+import { ChatPage } from "./pages/ChatPage"
 
-export function App() {
+export type Page = "dashboard" | "chat" | "chat2"
+const pagePaths: Record<Page, string> = {
+  dashboard: "/",
+  chat: "/chat",
+  chat2: "/chat2",
+}
+const getPage = (): Page =>
+  window.location.pathname === "/chat2"
+    ? "chat2"
+    : window.location.pathname === "/chat"
+      ? "chat"
+      : "dashboard"
+
+export default function App() {
+  const [page, setPage] = useState<Page>(getPage)
+  useEffect(() => {
+    const onPop = () => setPage(getPage())
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
+  }, [])
+  useEffect(() => {
+    document.title = `${page === "dashboard" ? "工作台" : page === "chat2" ? "agent2" : "芊芊agent"} · 芊芊 AI`
+  }, [page])
+  function navigate(next: Page) {
+    window.history.pushState({}, "", pagePaths[next])
+    setPage(next)
+  }
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <AppShell page={page} onNavigate={navigate}>
+      {page === "dashboard" ? (
+        <DashboardPage />
+      ) : (
+        <ChatPage
+          key={page}
+          variant={page === "chat2" ? "portrait" : "cards"}
+        />
+      )}
+    </AppShell>
   )
 }
-
-export default App

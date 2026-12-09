@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="780" height="196" viewBox="0 0 780 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes qianqian-glow-flow {
+  0%, 100% { stop-color: #22FFE7; }
+  33.333333% { stop-color: #2FFF7C; }
+  66.666667% { stop-color: #2FB6FF; }
+}
+.glow-stop { animation: qianqian-glow-flow 8s linear infinite; }
+.glow-stop-middle { animation-delay: -2.666666667s; }
+.glow-stop-end { animation-delay: -5.333333333s; }
+@media (prefers-reduced-motion: reduce) {
+  .glow-stop { animation: none; }
+}
+</style>
+<g id="Union" opacity="0.8" filter="url(#filter0_f_0_468)">
+<path d="M740 126C740 142.569 583.3 156 390 156C196.7 156 40 142.569 40 126V40H740V126Z" fill="url(#paint0_linear_0_468)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_468" x="0" y="0" width="780" height="196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur_0_468"/>
+</filter>
+<linearGradient id="paint0_linear_0_468" x1="40" y1="98" x2="740" y2="98" gradientUnits="userSpaceOnUse">
+<stop class="glow-stop" stop-color="#22FFE7"/>
+<stop class="glow-stop glow-stop-middle" offset="0.5" stop-color="#2FFF7C"/>
+<stop class="glow-stop glow-stop-end" offset="1" stop-color="#2FB6FF"/>
+</linearGradient>
+</defs>
+</svg>
