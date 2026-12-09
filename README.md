@@ -20,6 +20,12 @@ npm run dev
 
 AI 对话2复用 ChatPage、角色选择弹窗和提示词操作，人物区域使用 PortraitExpertWelcome。默认人物和问候语直接展示，仅提示词保留加载占位。人物区域为160×120px，距背景左侧40px、底部贴齐输入框上沿，使用 director-once.webp：由用户提供的透明 WebP 仅修改循环次数为1，使用海外总监4_1_去背景_320x240_24fps.webp，保留原有320×240画布、79帧及约3.29秒时长，播放后停在末帧。每次进入页面或确认选人时重新播放一轮；社媒运营专家使用 social-once.webp（来源：社媒运营3_1_去背景_320x240_24fps.webp，67帧，约2.79秒），对应浅粉色静态背景和专属问候语；海外市场总监使用浅绿色背景。其他角色暂沿用总监演示人物，角色名称正常切换。
 
+## 在线预览与部署
+
+公开预览：https://tymontong.github.io/QianQian/
+
+推送到 `main` 后，`.github/workflows/deploy-pages.yml` 自动构建并发布到 GitHub Pages。部署时使用 `VITE_BASE_PATH=/QianQian/`；本地开发默认使用根路径。工作台、`chat/`、`chat2/` 均生成入口文件，支持直接访问和刷新。
+
 ## 工程基础
 
 React + TypeScript + Vite + Tailwind CSS 4。通过 shadcn 官方 CLI 初始化，使用 **Base UI / Nova / Neutral**；Figma 的 **qianqian** 主题集中定义在 `src/styles/qianqian.css`。
