@@ -5,16 +5,16 @@ import { ChatPage } from "./pages/ChatPage"
 
 export type Page = "dashboard" | "chat" | "chat2"
 const pagePaths: Record<Page, string> = {
-  dashboard: "/",
-  chat: "/chat",
-  chat2: "/chat2",
+  dashboard: "",
+  chat: "chat",
+  chat2: "chat2",
 }
-const getPage = (): Page =>
-  window.location.pathname === "/chat2"
-    ? "chat2"
-    : window.location.pathname === "/chat"
-      ? "chat"
-      : "dashboard"
+const getPage = (): Page => {
+  const path = window.location.pathname
+    .slice(import.meta.env.BASE_URL.length)
+    .replace(/\/$/, "")
+  return path === "chat2" ? "chat2" : path === "chat" ? "chat" : "dashboard"
+}
 
 export default function App() {
   const [page, setPage] = useState<Page>(getPage)
@@ -27,7 +27,7 @@ export default function App() {
     document.title = `${page === "dashboard" ? "工作台" : page === "chat2" ? "agent2" : "芊芊agent"} · 芊芊 AI`
   }, [page])
   function navigate(next: Page) {
-    window.history.pushState({}, "", pagePaths[next])
+    window.history.pushState({}, "", import.meta.env.BASE_URL + pagePaths[next])
     setPage(next)
   }
   return (

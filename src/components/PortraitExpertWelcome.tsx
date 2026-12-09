@@ -17,7 +17,7 @@ export function PortraitExpertWelcome({
 }) {
   const playbackId = useId()
   const isSocial = expert.id === "social"
-  const animation = expertAnimations[expert.id] ?? "/assets/director-once.webp"
+  const animation = expertAnimations[expert.id] ?? `${import.meta.env.BASE_URL}assets/director-once.webp`
 
   return (
     <>

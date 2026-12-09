@@ -39,7 +39,7 @@ export function SubscriptionDetails() {
           ))}
         </dl>
         <img
-          src="/assets/package-details-divider.svg"
+          src={`${import.meta.env.BASE_URL}assets/package-details-divider.svg`}
           alt=""
           width={232}
           height={16}
