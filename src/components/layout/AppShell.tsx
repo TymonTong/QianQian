@@ -25,7 +25,7 @@ import { Icon, UserAvatar } from "@/components/shared"
 const mainMenu = [
   ["工作台", "imgHugeiconsStrokeRoundedInterfaceHome03", "dashboard"],
   ["芊芊agent", "imgHugeiconsStrokeRoundedDevelopmentRobotic", "chat"],
-  ["agent2", "imgHugeiconsStrokeRoundedDevelopmentRobotic", "chat2"],
+  ["芊芊agent2", "imgHugeiconsStrokeRoundedDevelopmentRobotic", "chat2"],
   ["社媒工作台", "imgHugeiconsStrokeRoundedHealthTabletSmartphone"],
   ["内容素材", "imgHugeiconsStrokeRoundedFilesFolderLibrary"],
   ["智能获客", "imgHugeiconsStrokeRoundedBusinessTarget02"],
@@ -164,7 +164,7 @@ export function AppShell({
                       onClick={(event) => navigate(event, "dashboard")}
                     >
                       <Icon name="imgHugeiconsStrokeRoundedArrowsArrowLeft02" />
-                      <span>{page === "chat2" ? "agent2" : "芊芊agent"}</span>
+                      <span>{page === "chat2" ? "芊芊agent2" : "芊芊agent"}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>

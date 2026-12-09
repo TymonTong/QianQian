@@ -24,7 +24,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop)
   }, [])
   useEffect(() => {
-    document.title = `${page === "dashboard" ? "工作台" : page === "chat2" ? "agent2" : "芊芊agent"} · 芊芊 AI`
+    document.title = `${page === "dashboard" ? "工作台" : page === "chat2" ? "芊芊agent2" : "芊芊agent"} · 芊芊 AI`
   }, [page])
   function navigate(next: Page) {
     window.history.pushState({}, "", import.meta.env.BASE_URL + pagePaths[next])
