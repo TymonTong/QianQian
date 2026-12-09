@@ -1,8 +1,11 @@
+import qianqianAvatar from "@/assets/avatars/69087.webp?inline"
+import accountAvatar from "@/assets/avatars/f65c1.webp?inline"
+
 // Local Figma assets used by the two pages.
 export const assets = {
   dashboard: {
-    imgImage174: `${import.meta.env.BASE_URL}assets/69087.png`,
-    imgImage13513422: `${import.meta.env.BASE_URL}assets/f65c1.png`,
+    imgImage174: qianqianAvatar,
+    imgImage13513422: accountAvatar,
     imgImage: `${import.meta.env.BASE_URL}assets/49122.png`,
     img8Eb33708E1Fefdaa3F46Ea4210E48070Origin1: `${import.meta.env.BASE_URL}assets/6a46f.png`,
     imgAcquisitionArtwork: `${import.meta.env.BASE_URL}assets/acquisition-artwork.png`,

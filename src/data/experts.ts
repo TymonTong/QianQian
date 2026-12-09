@@ -1,11 +1,25 @@
 import directorPoster from "@/assets/director-poster.webp?inline"
 import socialPoster from "@/assets/social-poster.webp?inline"
 
+const portraitImages = import.meta.glob<string>("../assets/experts/*.webp", {
+  eager: true,
+  query: "?inline",
+  import: "default",
+})
+const avatarImages = import.meta.glob<string>("../assets/avatars/*.webp", {
+  eager: true,
+  query: "?inline",
+  import: "default",
+})
+const portrait = (name: string) =>
+  portraitImages[`../assets/experts/${name}.webp`]
+const avatar = (name: string) => avatarImages[`../assets/avatars/${name}.webp`]
+
 export const experts = [
   {
     id: "market",
     role: "海外市场总监",
-    image: `${import.meta.env.BASE_URL}assets/75b73.png`,
+    image: portrait("75b73"),
     tint: "#daffe8",
     imageWidth: 158,
     imageHeight: 89,
@@ -14,7 +28,7 @@ export const experts = [
   {
     id: "content",
     role: "内容策划专家",
-    image: `${import.meta.env.BASE_URL}assets/c1da2.png`,
+    image: portrait("c1da2"),
     tint: "#e2daff",
     imageWidth: 149.333,
     imageHeight: 112,
@@ -23,7 +37,7 @@ export const experts = [
   {
     id: "social",
     role: "社媒运营专家",
-    image: `${import.meta.env.BASE_URL}assets/43980.png`,
+    image: portrait("43980"),
     tint: "#ffdecc",
     imageWidth: 149,
     imageHeight: 112,
@@ -32,7 +46,7 @@ export const experts = [
   {
     id: "resources",
     role: "全球资源管理专家",
-    image: `${import.meta.env.BASE_URL}assets/0b585.png`,
+    image: portrait("0b585"),
     tint: "#ccf6ff",
     imageWidth: 149.333,
     imageHeight: 112,
@@ -41,7 +55,7 @@ export const experts = [
   {
     id: "data",
     role: "数据分析师",
-    image: `${import.meta.env.BASE_URL}assets/178d5.png`,
+    image: portrait("178d5"),
     tint: "#e9e9f5",
     imageWidth: 149.333,
     imageHeight: 112,
@@ -52,31 +66,31 @@ export const experts = [
       {
         id: "business",
         role: "海外商务代表",
-        image: `${import.meta.env.BASE_URL}assets/b60aa.png`,
+        image: portrait("b60aa"),
         tint: "#e1f7f1",
       },
       {
         id: "legal",
         role: "法务专家",
-        image: `${import.meta.env.BASE_URL}assets/e4224.png`,
+        image: portrait("e4224"),
         tint: "#eee6f7",
       },
       {
         id: "customer",
         role: "客服专员",
-        image: `${import.meta.env.BASE_URL}assets/2a9a3.png`,
+        image: portrait("2a9a3"),
         tint: "#e5f1ff",
       },
       {
         id: "product",
         role: "产品专家",
-        image: `${import.meta.env.BASE_URL}assets/b8497.png`,
+        image: portrait("b8497"),
         tint: "#e6f1ff",
       },
       {
         id: "after-sales",
         role: "售后服务专家",
-        image: `${import.meta.env.BASE_URL}assets/8bffc.png`,
+        image: portrait("8bffc"),
         tint: "#fff0df",
       },
     ] as const
@@ -119,59 +133,59 @@ export const expertDirectory = (
   [
     {
       id: "market",
-      avatar: `${import.meta.env.BASE_URL}assets/69087.png`,
+      avatar: avatar("69087"),
       description: "分析海外市场与竞争格局，制定市场进入策略和业务增长计划。",
     },
     {
       id: "business",
-      avatar: `${import.meta.env.BASE_URL}assets/b60aa.png`,
+      avatar: avatar("b60aa"),
       description:
         "开发海外客户，协助商务沟通、报价谈判与合作跟进，推动订单成交。",
     },
     {
       id: "legal",
-      avatar: `${import.meta.env.BASE_URL}assets/e4224.png`,
+      avatar: avatar("e4224"),
       description:
         "协助审查合同条款、识别跨境交易风险，提供合规建议与纠纷处理思路。",
     },
     {
       id: "customer",
-      avatar: `${import.meta.env.BASE_URL}assets/2a9a3.png`,
+      avatar: avatar("2a9a3"),
       description: "解答产品与订单咨询，及时响应客户需求，提供多语言沟通支持。",
     },
     {
       id: "product",
-      avatar: `${import.meta.env.BASE_URL}assets/b8497.png`,
+      avatar: avatar("b8497"),
       description:
         "解读产品性能、技术参数与应用场景，提供选型建议和专业使用指导。",
     },
     {
       id: "social",
-      avatar: `${import.meta.env.BASE_URL}assets/0c386.png`,
+      avatar: avatar("0c386"),
       description:
         "制定海外社媒运营计划，优化账号内容与互动，提升品牌曝光和客户线索获取。",
     },
     {
       id: "content",
-      avatar: `${import.meta.env.BASE_URL}assets/0f586.png`,
+      avatar: avatar("0f586"),
       description:
         "提炼品牌与产品卖点，策划传播主题，创作营销文案、视频脚本及推广内容。",
     },
     {
       id: "data",
-      avatar: `${import.meta.env.BASE_URL}assets/50407.png`,
+      avatar: avatar("50407"),
       description:
         "整合业务与营销数据，分析关键指标和变化趋势，为运营决策提供依据。",
     },
     {
       id: "resources",
-      avatar: `${import.meta.env.BASE_URL}assets/388f9.png`,
+      avatar: avatar("388f9"),
       description:
         "整合全球供应商、渠道与合作伙伴资源，协助资源筛选、对接及协同管理。",
     },
     {
       id: "after-sales",
-      avatar: `${import.meta.env.BASE_URL}assets/8bffc.png`,
+      avatar: avatar("8bffc"),
       description:
         "协助排查使用问题、处理售后诉求，跟进解决进度并推动产品与服务改进。",
     },
