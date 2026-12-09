@@ -51,17 +51,39 @@ function WebpAnimation({ src, poster, style, ...props }: Props) {
   )
 }
 
-type AnimationProps = Props & { video: string; playback: number }
+type AnimationProps = Props & {
+  video: string
+  localVideo?: string
+  playback: number
+}
 
-export function ExpertAnimation({ video, playback, ...props }: AnimationProps) {
+export function ExpertAnimation({
+  video,
+  localVideo = video,
+  playback,
+  ...props
+}: AnimationProps) {
   const [fallback, setFallback] = useState(false)
+  const [useOrigin, setUseOrigin] = useState(false)
+  const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => {
+    if (fallback || useOrigin || video === localVideo) return
+    timeout.current = setTimeout(() => setUseOrigin(true), 10000)
+    return () => clearTimeout(timeout.current)
+  }, [video, localVideo, useOrigin, fallback])
   return fallback ? (
     <WebpAnimation key={playback} {...props} />
   ) : (
     <TransparentVideo
       {...props}
-      video={video}
+      key={useOrigin ? localVideo : video}
+      video={useOrigin ? localVideo : video}
       playback={playback}
+      onReady={() => clearTimeout(timeout.current)}
+      onNetworkError={() => {
+        if (!useOrigin && video !== localVideo) setUseOrigin(true)
+        else setFallback(true)
+      }}
       onUnsupported={() => setFallback(true)}
     />
   )
@@ -76,7 +98,13 @@ function TransparentVideo({
   width,
   height,
   onUnsupported,
-}: AnimationProps & { onUnsupported: () => void }) {
+  onNetworkError,
+  onReady,
+}: AnimationProps & {
+  onUnsupported: () => void
+  onNetworkError: () => void
+  onReady: () => void
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const [ready, setReady] = useState(false)
   useEffect(() => {
@@ -99,6 +127,7 @@ function TransparentVideo({
       />
       <video
         ref={ref}
+        crossOrigin="anonymous"
         src={video}
         className={className}
         width={width}
@@ -110,7 +139,7 @@ function TransparentVideo({
         preload="auto"
         aria-hidden="true"
         data-expert-animation=""
-        onError={onUnsupported}
+        onError={onNetworkError}
         onLoadedData={(event) => {
           // Fall back to WebP if a browser decodes WebM without transparency.
           try {
@@ -123,6 +152,7 @@ function TransparentVideo({
               return
             }
             setReady(true)
+            onReady()
           } catch {
             onUnsupported()
           }

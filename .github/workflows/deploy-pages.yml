@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE_PATH: /QianQian/
+          VITE_ASSET_REVISION: ${{ github.sha }}
       - name: Generate direct route entry points
         run: |
           mkdir -p dist/chat dist/chat2

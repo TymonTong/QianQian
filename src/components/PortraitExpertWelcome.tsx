@@ -3,6 +3,7 @@ import {
   expertAnimations,
   expertPosters,
   expertVideos,
+  expertVideoOrigins,
   type Expert,
 } from "@/data/experts"
 import { ExpertAnimation } from "@/components/ExpertAnimation"
@@ -43,6 +44,9 @@ export function PortraitExpertWelcome({
           key={animation}
           playback={playback}
           video={expertVideos[expert.id] ?? expertVideos.market!}
+          localVideo={
+            expertVideoOrigins[expert.id] ?? expertVideoOrigins.market!
+          }
           src={animation}
           poster={expertPosters[expert.id] ?? expertPosters.market!}
           width={160}

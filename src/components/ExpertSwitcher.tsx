@@ -4,6 +4,7 @@ import {
   expertAnimations,
   expertPosters,
   expertVideos,
+  expertVideoOrigins,
   type Expert,
   type ExpertId,
 } from "@/data/experts"
@@ -40,6 +41,7 @@ function ExpertCardContent({
             key={expert.id}
             playback={playback}
             video={expertVideos[expert.id]!}
+            localVideo={expertVideoOrigins[expert.id]}
             src={animation}
             poster={expertPosters[expert.id]!}
             alt=""

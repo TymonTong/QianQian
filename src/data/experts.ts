@@ -101,9 +101,18 @@ export const expertPosters: Partial<Record<ExpertId, string>> = {
   social: socialPoster,
 }
 
-export const expertVideos: Partial<Record<ExpertId, string>> = {
+export const expertVideoOrigins: Partial<Record<ExpertId, string>> = {
   market: `${import.meta.env.BASE_URL}assets/director.webm`,
   social: `${import.meta.env.BASE_URL}assets/social.webm`,
+}
+
+const videoBase = import.meta.env.VITE_ASSET_REVISION
+  ? `https://cdn.jsdelivr.net/gh/TymonTong/QianQian@${import.meta.env.VITE_ASSET_REVISION}/public/assets/`
+  : `${import.meta.env.BASE_URL}assets/`
+
+export const expertVideos: Partial<Record<ExpertId, string>> = {
+  market: `${videoBase}director.webm`,
+  social: `${videoBase}social.webm`,
 }
 
 export const expertDirectory = (
