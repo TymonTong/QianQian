@@ -1,5 +1,6 @@
-import { useId, type CSSProperties, type Ref } from "react"
-import { expertAnimations, type Expert } from "@/data/experts"
+import { type CSSProperties, type Ref } from "react"
+import { expertAnimations, expertPosters, type Expert } from "@/data/experts"
+import { ExpertAnimation } from "@/components/ExpertAnimation"
 import { Button } from "@/components/ui/button"
 import { DialogTrigger } from "@/components/ui/dialog"
 import { Icon } from "@/components/shared"
@@ -15,9 +16,8 @@ export function PortraitExpertWelcome({
   backdropActive: boolean
   triggerRef: Ref<HTMLButtonElement>
 }) {
-  const playbackId = useId()
   const isSocial = expert.id === "social"
-  const animation = expertAnimations[expert.id] ?? `${import.meta.env.BASE_URL}assets/director-once.webp`
+  const animation = expertAnimations[expert.id] ?? expertAnimations.market!
 
   return (
     <>
@@ -34,9 +34,10 @@ export function PortraitExpertWelcome({
           } as CSSProperties
         }
       >
-        <img
-          key={playback}
-          src={`${animation}?play=${encodeURIComponent(playbackId)}-${playback}`}
+        <ExpertAnimation
+          key={`${animation}-${playback}`}
+          src={animation}
+          poster={expertPosters[expert.id] ?? expertPosters.market!}
           width={160}
           height={120}
           alt=""

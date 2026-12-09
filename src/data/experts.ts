@@ -1,3 +1,6 @@
+import directorPoster from "@/assets/director-poster.webp?inline"
+import socialPoster from "@/assets/social-poster.webp?inline"
+
 export const experts = [
   {
     id: "market",
@@ -89,8 +92,13 @@ export type Expert = (typeof experts)[number]
 export type ExpertId = Expert["id"]
 
 export const expertAnimations: Partial<Record<ExpertId, string>> = {
-  market: `${import.meta.env.BASE_URL}assets/director-once.webp`,
-  social: `${import.meta.env.BASE_URL}assets/social-once.webp`,
+  market: `${import.meta.env.BASE_URL}assets/director-optimized.webp`,
+  social: `${import.meta.env.BASE_URL}assets/social-optimized.webp`,
+}
+
+export const expertPosters: Partial<Record<ExpertId, string>> = {
+  market: directorPoster,
+  social: socialPoster,
 }
 
 export const expertDirectory = (

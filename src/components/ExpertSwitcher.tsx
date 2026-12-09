@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import {
   experts,
   expertAnimations,
+  expertPosters,
   type Expert,
   type ExpertId,
 } from "@/data/experts"
@@ -15,6 +16,7 @@ import { Icon } from "@/components/shared"
 import { ExpertSkeleton } from "@/components/ChatSkeleton"
 import { ExpertDirectory } from "@/components/ExpertDirectory"
 import { PortraitExpertWelcome } from "@/components/PortraitExpertWelcome"
+import { ExpertAnimation } from "@/components/ExpertAnimation"
 
 function ExpertCardContent({
   expert,
@@ -23,7 +25,6 @@ function ExpertCardContent({
   expert: Expert
   playback: number
 }) {
-  const cardId = useId()
   const animation = expertAnimations[expert.id]
   const width = animation ? 120 : expert.imageWidth
   const height = animation ? 90 : expert.imageHeight
@@ -33,23 +34,36 @@ function ExpertCardContent({
         className="expert-portrait"
         style={{ backgroundImage: `linear-gradient(white, ${expert.tint})` }}
       >
-        <img
-          src={
-            animation
-              ? `${animation}?play=card-${encodeURIComponent(cardId)}-${playback}`
-              : expert.image
-          }
-          alt=""
-          width={width}
-          height={height}
-          draggable={false}
-          style={{
-            left: `calc(50% + ${animation ? 0 : expert.imageOffset}px)`,
-            top: animation ? 0 : undefined,
-            width,
-            height,
-          }}
-        />
+        {animation ? (
+          <ExpertAnimation
+            key={`${expert.id}-${playback}`}
+            src={animation}
+            poster={expertPosters[expert.id]!}
+            alt=""
+            width={width}
+            height={height}
+            draggable={false}
+            style={{
+              left: `calc(50% + ${animation ? 0 : expert.imageOffset}px)`,
+              top: animation ? 0 : undefined,
+              width,
+              height,
+            }}
+          />
+        ) : (
+          <img
+            src={expert.image}
+            alt=""
+            width={width}
+            height={height}
+            draggable={false}
+            style={{
+              left: `calc(50% + ${expert.imageOffset}px)`,
+              width,
+              height,
+            }}
+          />
+        )}
       </span>
       <span className="expert-card-caption">
         <span className="font-medium">芊芊</span>
