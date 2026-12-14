@@ -7,12 +7,16 @@ import {
 } from "@/components/ui/select"
 
 export type PrototypeVersion = "1" | "2" | "3" | "4"
-const versions = [
-  { value: "1", label: "版本一" },
-  { value: "2", label: "版本二" },
-  { value: "3", label: "版本三" },
-  { value: "4", label: "版本四" },
-]
+export const prototypeVersionLabels: Record<PrototypeVersion, string> = {
+  "1": "初始优化版",
+  "2": "版本1",
+  "3": "版本2",
+  "4": "版本3",
+}
+const versions = (Object.keys(prototypeVersionLabels) as PrototypeVersion[]).map((value) => ({
+  value,
+  label: prototypeVersionLabels[value],
+}))
 
 export function VersionSelect({
   value,

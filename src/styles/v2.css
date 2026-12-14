@@ -122,30 +122,30 @@
   .v2-shell .v2-primary-sidebar,.v2-main-menu-label,.v2-brand-wordmark { transition:none; }
 }
 
-/* Version two replaces the complete navigation panel; version three overlays it. */
-.v2-shell--classic .v2-sidebar-space { flex-basis:240px; width:240px; transition:width 700ms cubic-bezier(.22,1,.36,1),flex-basis 700ms cubic-bezier(.22,1,.36,1); }
+/* Classic navigation: both panels follow one animated outer width. */
+.v2-shell--classic { --navigation-duration:700ms; --navigation-easing:cubic-bezier(.22,1,.36,1); --navigation-resize-delay:0ms; }
+.v2-shell--classic.v2-shell--navigation-hidden { --navigation-resize-delay:120ms; }
+.v2-shell--classic .v2-sidebar-space { flex-basis:240px; width:240px; transition:width var(--navigation-duration) var(--navigation-easing) var(--navigation-resize-delay),flex-basis var(--navigation-duration) var(--navigation-easing) var(--navigation-resize-delay); }
 .v2-shell--classic.v2-shell--navigation-hidden .v2-sidebar-space { flex-basis:60px; width:60px; }
-.v2-shell--classic .v2-primary-sidebar { width:240px; border-right:0; transform:translateX(0); transition:transform 700ms cubic-bezier(.22,1,.36,1); }
-.v2-shell--classic .v2-sidebar-space--agent .v2-primary-sidebar { transform:translateX(-240px); }
-.v2-shell--classic .v2-agent-sidebar { left:0; width:240px; background:var(--secondary); --sidebar-accent:var(--sidebar); border-right:0; visibility:visible; transform:translateX(240px); transition:transform 700ms cubic-bezier(.22,1,.36,1); }
+.v2-shell--classic .v2-primary-sidebar { width:100%; border-right:0; transform:translateX(0); transition:transform var(--navigation-duration) var(--navigation-easing); }
+.v2-shell--classic .v2-sidebar-space--agent .v2-primary-sidebar { transform:translateX(-100%); }
+.v2-shell--classic .v2-agent-sidebar { left:0; width:100%; background:var(--secondary); --sidebar-accent:var(--sidebar); border-right:0; visibility:visible; overflow:hidden; transform:translateX(100%); transition:transform var(--navigation-duration) var(--navigation-easing); }
 .v2-shell--classic .v2-sidebar-space--agent .v2-agent-sidebar { transform:translateX(0); }
+.v2-shell--classic .v2-menu-button { width:100%; white-space:nowrap; }
+.v2-shell--classic .v2-menu-button > span,.v2-shell--classic .v2-brand-wordmark { flex:0 0 auto; opacity:1; transition:opacity 160ms ease 500ms; }
+.v2-shell--classic .v2-agent-menu .v2-menu-button > .v2-glyph:last-child { margin-left:auto; opacity:1; transition:opacity 160ms ease 500ms; }
 .v2-shell--classic .v2-agent-heading { margin-bottom:0; padding:14px 12px; }
 .v2-shell--classic .v2-agent-title { gap:8px; }
-.v2-shell--classic .v2-agent-divider { margin:8px 12px 0; }
+.v2-shell--classic .v2-agent-divider { display:flex; align-items:center; height:16px; padding:0 10px; margin:8px 12px 0; }
 .v2-shell--classic .v2-topbar { justify-content:space-between; }
-@media (prefers-reduced-motion: reduce) {
-  .v2-shell--classic .v2-sidebar-space,.v2-shell--classic .v2-primary-sidebar,.v2-shell--classic .v2-agent-sidebar { transition:none; }
-}
-
-.v2-shell--classic.v2-shell--navigation-hidden .v2-primary-sidebar,
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-sidebar { width:60px; }
+.v2-shell--classic.v2-shell--navigation-hidden .v2-menu-button > span,
 .v2-shell--classic.v2-shell--navigation-hidden .v2-brand-wordmark,
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-sidebar .v2-menu-button > span { opacity:0; pointer-events:none; }
-.v2-shell--classic.v2-shell--navigation-hidden .v2-menu-button { width:36px; overflow:hidden; white-space:nowrap; }
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-sidebar { overflow:hidden; }
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-heading { margin-bottom:8px; }
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-divider { margin:16px 12px 8px; }
-.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-menu .v2-menu-button > .v2-glyph:last-child { display:none; }
+.v2-shell--classic.v2-shell--navigation-hidden .v2-agent-menu .v2-menu-button > .v2-glyph:last-child { opacity:0; pointer-events:none; transition-duration:120ms; transition-delay:0ms; }
+@media (prefers-reduced-motion: reduce) {
+  .v2-shell--classic .v2-sidebar-space,.v2-shell--classic .v2-primary-sidebar,.v2-shell--classic .v2-agent-sidebar,
+  .v2-shell--classic .v2-menu-button > span,.v2-shell--classic .v2-brand-wordmark,
+  .v2-shell--classic .v2-agent-menu .v2-menu-button > .v2-glyph:last-child { transition:none; }
+}
 
 /* Version four keeps the light primary rail visible beside the Agent menu. */
 .v2-shell--compact .v2-sidebar-space:not(.v2-sidebar-space--agent) { flex-basis:60px; width:60px; }

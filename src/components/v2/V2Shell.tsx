@@ -7,8 +7,10 @@ import {
   type MouseEvent,
 } from "react"
 import { assets } from "@/data/assets"
+import { prototypeVersionLabels } from "@/components/VersionSelect"
 import { v2Assets as a } from "@/data/v2-assets"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
   SidebarMenu,
@@ -70,21 +72,23 @@ const agentMenu = [
   ["记忆", a.chat.imgHugeiconsStrokeRoundedEducationBrain01],
 ] as const
 
-function NavigationHint({ label, show, children }: {
+function NavigationHint({ label, show, keepTrigger = false, children }: {
   label: string
   show: boolean
+  keepTrigger?: boolean
   children: ReactElement
 }) {
-  if (!show) return children
+  if (!show && !keepTrigger) return children
   return (
     <Tooltip
+      disabled={!show}
       disableHoverablePopup
       onOpenChange={(open, details) => {
         if (open && details.reason !== "trigger-hover") details.cancel()
       }}
     >
       <TooltipTrigger render={children} />
-      <TooltipContent side="right">{label}</TooltipContent>
+      {show && <TooltipContent side="right">{label}</TooltipContent>}
     </Tooltip>
   )
 }
@@ -194,7 +198,7 @@ export function V2Shell({
                   />
               </div>
             </div>
-            <nav aria-label={`版本${classic ? "二" : compact ? "四" : "三"}主导航`} className="v2-main-nav">
+            <nav aria-label={`${prototypeVersionLabels[version]}主导航`} className="v2-main-nav">
               <SidebarMenu className="gap-1">
                 {mainMenu.map((item, index) => {
                   const target = "page" in item ? item.page : undefined
@@ -236,7 +240,7 @@ export function V2Shell({
                   )
                   return (
                     <SidebarMenuItem key={item.label}>
-                      <NavigationHint label={label} show={!compact && rail && !isChat}>
+                      <NavigationHint label={label} show={!compact && rail && !isChat} keepTrigger={classic}>
                         {button}
                       </NavigationHint>
                     </SidebarMenuItem>
@@ -253,7 +257,7 @@ export function V2Shell({
           >
               <div className="v2-agent-heading">
                 {classic ? (
-                  <NavigationHint label="返回工作台" show={rail && isChat}>
+                  <NavigationHint label="返回工作台" show={rail && isChat} keepTrigger>
                   <SidebarMenuButton
                     className="v2-agent-title"
                     aria-label="返回工作台"
@@ -271,7 +275,7 @@ export function V2Shell({
               <SidebarMenu className="v2-agent-menu">
                 {agentMenu.map(([label, icon], index) => (
                   <SidebarMenuItem key={label}>
-                    <NavigationHint label={label} show={classic && rail && isChat}>
+                    <NavigationHint label={label} show={classic && rail && isChat} keepTrigger={classic}>
                     <SidebarMenuButton
                       className="v2-menu-button"
                       isActive={index === 0}
@@ -292,16 +296,22 @@ export function V2Shell({
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
-              <img
-                className="v2-agent-divider"
-                src={classic ? (rail ? a.classicNavigation.railDivider : a.classicNavigation.divider) : a.chat.imgScrollButton}
-                alt=""
-                width={classic ? (rail ? 36 : 216) : 196}
-                height={16}
-              />
+              {classic ? (
+                <div className="v2-agent-divider">
+                  <Separator />
+                </div>
+              ) : (
+                <img
+                  className="v2-agent-divider"
+                  src={a.chat.imgScrollButton}
+                  alt=""
+                  width={196}
+                  height={16}
+                />
+              )}
               <SidebarMenu className="v2-agent-menu">
                 <SidebarMenuItem>
-                  <NavigationHint label="开始你的第一个任务" show={classic && rail && isChat}>
+                  <NavigationHint label="开始你的第一个任务" show={classic && rail && isChat} keepTrigger={classic}>
                   <SidebarMenuButton
                     aria-label="开始你的第一个任务"
                     className="v2-menu-button text-muted-foreground"

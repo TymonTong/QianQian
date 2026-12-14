@@ -4,6 +4,7 @@ import { DashboardPage } from "./pages/DashboardPage"
 import { ChatPage } from "./pages/ChatPage"
 import {
   VersionSelect,
+  prototypeVersionLabels,
   type PrototypeVersion,
 } from "./components/VersionSelect"
 import { Skeleton } from "./components/ui/skeleton"
@@ -39,7 +40,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop)
   }, [])
   useEffect(() => {
-    document.title = `${page === "dashboard" ? "工作台" : version !== "1" ? "芊芊AI" : page === "chat2" ? "芊芊agent2" : "芊芊agent"} · 芊芊 AI${version === "1" ? "" : version === "2" ? " · 版本二" : version === "3" ? " · 版本三" : " · 版本四"}`
+    document.title = `${page === "dashboard" ? "工作台" : version !== "1" ? "芊芊AI" : page === "chat2" ? "芊芊agent2" : "芊芊agent"} · 芊芊 AI · ${prototypeVersionLabels[version]}`
   }, [page, version])
   function updateAddress(next: Page, nextVersion: PrototypeVersion) {
     const url = new URL(window.location.href)
