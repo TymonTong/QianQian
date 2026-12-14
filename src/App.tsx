@@ -1,7 +1,18 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { AppShell } from "./components/layout/AppShell"
 import { DashboardPage } from "./pages/DashboardPage"
 import { ChatPage } from "./pages/ChatPage"
+import {
+  VersionSelect,
+  type PrototypeVersion,
+} from "./components/VersionSelect"
+import { Skeleton } from "./components/ui/skeleton"
+
+const VersionTwo = lazy(() => import("./components/v2/VersionTwo"))
+const getVersion = (): PrototypeVersion => {
+  const version = new URLSearchParams(window.location.search).get("version")
+  return version === "2" || version === "3" || version === "4" ? version : "1"
+}
 
 export type Page = "dashboard" | "chat" | "chat2"
 const pagePaths: Record<Page, string> = {
@@ -18,20 +29,60 @@ const getPage = (): Page => {
 
 export default function App() {
   const [page, setPage] = useState<Page>(getPage)
+  const [version, setVersion] = useState<PrototypeVersion>(getVersion)
   useEffect(() => {
-    const onPop = () => setPage(getPage())
+    const onPop = () => {
+      setPage(getPage())
+      setVersion(getVersion())
+    }
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
   }, [])
   useEffect(() => {
-    document.title = `${page === "dashboard" ? "工作台" : page === "chat2" ? "芊芊agent2" : "芊芊agent"} · 芊芊 AI`
-  }, [page])
+    document.title = `${page === "dashboard" ? "工作台" : version === "1" && page === "chat2" ? "芊芊agent2" : "芊芊agent"} · 芊芊 AI${version === "1" ? "" : version === "2" ? " · 版本二" : version === "3" ? " · 版本三" : " · 版本四"}`
+  }, [page, version])
+  function updateAddress(next: Page, nextVersion: PrototypeVersion) {
+    const url = new URL(window.location.href)
+    url.pathname = import.meta.env.BASE_URL + pagePaths[next]
+    if (nextVersion !== "1") url.searchParams.set("version", nextVersion)
+    else url.searchParams.delete("version")
+    window.history.pushState({}, "", url)
+  }
   function navigate(next: Page) {
-    window.history.pushState({}, "", import.meta.env.BASE_URL + pagePaths[next])
+    updateAddress(next, version)
     setPage(next)
   }
+  function changeVersion(next: PrototypeVersion) {
+    const target = next !== "1" && page === "chat2" ? "chat" : page
+    updateAddress(target, next)
+    setPage(target)
+    setVersion(next)
+  }
+  const versionControl = (
+    <VersionSelect value={version} onChange={changeVersion} />
+  )
+  if (version !== "1")
+    return (
+      <Suspense
+        fallback={
+          <div className="flex h-screen items-center justify-center">
+            <div className="w-96 space-y-4">
+              <Skeleton className="h-10 w-2/3" />
+              <Skeleton className="h-32 w-full" />
+            </div>
+          </div>
+        }
+      >
+        <VersionTwo
+          version={version}
+          page={page === "dashboard" ? "dashboard" : "chat"}
+          onNavigate={navigate}
+          versionControl={versionControl}
+        />
+      </Suspense>
+    )
   return (
-    <AppShell page={page} onNavigate={navigate}>
+    <AppShell page={page} onNavigate={navigate} versionControl={versionControl}>
       {page === "dashboard" ? (
         <DashboardPage />
       ) : (

@@ -46,10 +46,12 @@ export function AppShell({
   page,
   onNavigate,
   children,
+  versionControl,
 }: {
   page: Page
   onNavigate: (page: Page) => void
   children: ReactNode
+  versionControl: ReactNode
 }) {
   const isChat = page !== "dashboard"
   const contentRef = useRef<HTMLElement>(null)
@@ -236,6 +238,7 @@ export function AppShell({
               />
             </InputGroup>
             <div className="topbar-actions">
+              {versionControl}
               <Tooltip>
                 <TooltipTrigger
                   render={<Button variant="ghost" className="credits" />}
