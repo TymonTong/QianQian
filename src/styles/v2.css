@@ -127,7 +127,7 @@
 .v2-shell--classic.v2-shell--navigation-hidden .v2-sidebar-space { flex-basis:60px; width:60px; }
 .v2-shell--classic .v2-primary-sidebar { width:240px; border-right:0; transform:translateX(0); transition:transform 700ms cubic-bezier(.22,1,.36,1); }
 .v2-shell--classic .v2-sidebar-space--agent .v2-primary-sidebar { transform:translateX(-240px); }
-.v2-shell--classic .v2-agent-sidebar { left:0; width:240px; background:var(--secondary); border-right:0; visibility:visible; transform:translateX(240px); transition:transform 700ms cubic-bezier(.22,1,.36,1); }
+.v2-shell--classic .v2-agent-sidebar { left:0; width:240px; background:var(--secondary); --sidebar-accent:var(--sidebar); border-right:0; visibility:visible; transform:translateX(240px); transition:transform 700ms cubic-bezier(.22,1,.36,1); }
 .v2-shell--classic .v2-sidebar-space--agent .v2-agent-sidebar { transform:translateX(0); }
 .v2-shell--classic .v2-agent-heading { margin-bottom:0; padding:14px 12px; }
 .v2-shell--classic .v2-agent-title { gap:8px; }

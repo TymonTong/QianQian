@@ -34,7 +34,7 @@ const mainMenu = [
     page: "dashboard",
   },
   {
-    label: "芊芊agent",
+    label: "芊芊AI",
     icon: a.sidebar.imgHugeiconsStrokeRoundedDevelopmentRobotic,
     page: "chat",
   },
@@ -162,9 +162,6 @@ export function V2Shell({
         <div className={`v2-sidebar-space ${isChat ? "v2-sidebar-space--agent" : ""}`}>
           <Sidebar
             collapsible="none"
-            onMouseEnter={() => {
-              if (!classic && !compact && isChat && !hoverGuard.current.locked) setPrimaryHovered(true)
-            }}
             onMouseLeave={() => {
               setPrimaryHovered(false)
               if (!hoverGuard.current.closing) hoverGuard.current.locked = false
@@ -173,7 +170,7 @@ export function V2Shell({
               if (event.target !== event.currentTarget || event.propertyName !== "width") return
               if (rail) {
                 hoverGuard.current.closing = false
-                if (!event.currentTarget.matches(":hover")) hoverGuard.current.locked = false
+                if (!event.currentTarget.querySelector(".v2-menu-button:hover")) hoverGuard.current.locked = false
               }
             }}
             onKeyDown={(event) => {
@@ -223,6 +220,14 @@ export function V2Shell({
                       onClick={
                         target ? (event) => follow(event, target) : undefined
                       }
+                      onMouseEnter={() => {
+                        if (version === "3" && isChat && rail && !hoverGuard.current.locked) {
+                          setPrimaryHovered(true)
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (!hoverGuard.current.closing) hoverGuard.current.locked = false
+                      }}
                       aria-current={selected ? "page" : undefined}
                     >
                       <Glyph src={icon} />
@@ -256,11 +261,11 @@ export function V2Shell({
                     onClick={(event) => follow(event, "dashboard")}
                   >
                     <Glyph src={a.classicNavigation.back} />
-                    <span>芊芊agent</span>
+                    <span>芊芊AI</span>
                   </SidebarMenuButton>
                   </NavigationHint>
                 ) : (
-                  <h2 className="v2-agent-title">芊芊agent</h2>
+                  <h2 className="v2-agent-title">芊芊AI</h2>
                 )}
               </div>
               <SidebarMenu className="v2-agent-menu">
