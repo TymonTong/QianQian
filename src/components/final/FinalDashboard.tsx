@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Image02Icon } from "@hugeicons/core-free-icons"
 import { assets } from "@/data/assets"
 import { v2Assets as a } from "@/data/v2-assets"
 import { finalAssets as f } from "@/data/final-assets"
@@ -28,6 +30,11 @@ const shortcuts = [
   { label: "生成报表", icon: a.shortcuts.imgHugeiconsStrokeRoundedFilesNote },
   { label: "数据分析", icon: a.shortcuts.imgHugeiconsStrokeRoundedChartsChartNoAxesCombined },
   { label: "视频生成", icon: a.shortcuts.imgHugeiconsStrokeRoundedDevelopmentAiVideo01 },
+]
+const contentShortcuts = [
+  { label: "写视频脚本", icon: a.shortcuts.imgHugeiconsStrokeRoundedFilesNote, prompt: expertPrompts.content[0] },
+  { label: "策划混剪", icon: a.shortcuts.imgHugeiconsStrokeRoundedDevelopmentAiVideo01, prompt: expertPrompts.content[1] },
+  { label: "生成海报文案", icon: undefined, prompt: expertPrompts.content[2] },
 ]
 const quickActions = [
   { label: "线索待跟进", value: 8, icon: a.quick.imgHugeiconsStrokeRoundedBusinessTarget02, section: "leads" },
@@ -104,8 +111,8 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
           compactSendIcon={f.compactSendIcon}
           roleControl={<ExpertSelect value={role} onValueChange={switchFromPicker} />} />
         <div className="v2-shortcuts">
-          {shortcuts.map((item) => <Button key={item.label} variant="outline" className="rounded-full shadow-none" onClick={() => setDraft("帮我" + item.label)}>
-            <Glyph src={item.icon} />{item.label}
+          {(role === "content" ? contentShortcuts : shortcuts).map((item) => <Button key={item.label} variant="outline" className="rounded-full shadow-none" onClick={() => setDraft("prompt" in item ? item.prompt : "帮我" + item.label)}>
+            {item.icon ? <Glyph src={item.icon} /> : <HugeiconsIcon icon={Image02Icon} size={16} strokeWidth={1.5} />}{item.label}
           </Button>)}
         </div>
       </section>
