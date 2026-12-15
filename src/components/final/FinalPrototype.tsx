@@ -4,7 +4,7 @@ import { FinalDashboard } from "./FinalDashboard"
 import { V2Conversation } from "@/components/v2/V2Conversation"
 import type { FinalModule } from "@/data/final-navigation"
 import type { ExpertId } from "@/data/experts"
-import { homePrompts } from "@/data/home-prompts"
+import { expertPrompts } from "@/data/home-prompts"
 import { ExpertSelect } from "@/components/ExpertSelect"
 import "@/styles/v2.css"
 import "@/styles/final.css"
@@ -50,7 +50,7 @@ export default function FinalPrototype({ page, onNavigate, versionControl }: {
       {page === "chat" ? (
         <V2Conversation key={conversation} prompt={prompt} overlayScroll composerProps={{
           expertId: activeExpert,
-          suggestions: homePrompts,
+          suggestions: expertPrompts[activeExpert],
           roleControl: <ExpertSelect value={activeExpert} onValueChange={setActiveExpert} />,
         }} />
       ) : (

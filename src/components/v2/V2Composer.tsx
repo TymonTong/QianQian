@@ -60,6 +60,11 @@ export function V2Composer({
   const fileRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [suggestion, setSuggestion] = useState({ index: 0, animate: false })
+  const [previousSuggestions, setPreviousSuggestions] = useState(suggestions)
+  if (previousSuggestions !== suggestions) {
+    setPreviousSuggestions(suggestions)
+    setSuggestion({ index: 0, animate: false })
+  }
   const suggestionCount = suggestions?.length ?? 0
   const currentSuggestion = suggestionCount ? suggestions![suggestion.index % suggestionCount] : undefined
   useEffect(() => {
@@ -68,7 +73,7 @@ export function V2Composer({
       setSuggestion((previous) => ({ index: previous.index + 1, animate: true }))
     }, 5000)
     return () => window.clearInterval(timer)
-  }, [suggestionCount])
+  }, [suggestionCount, suggestions])
   useEffect(() => {
     if (!suggestionCount || suggestion.index < suggestionCount) return
     const timer = window.setTimeout(() => setSuggestion({ index: 0, animate: false }), 300)

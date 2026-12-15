@@ -1,3 +1,4 @@
+import contentPoster from "@/assets/content-poster.webp?inline"
 import directorPoster from "@/assets/director-poster.webp?inline"
 import socialPoster from "@/assets/social-poster.webp?inline"
 
@@ -116,16 +117,19 @@ export type Expert = (typeof experts)[number]
 export type ExpertId = Expert["id"]
 
 export const expertAnimations: Partial<Record<ExpertId, string>> = {
+  content: `${import.meta.env.BASE_URL}assets/content-optimized.webp`,
   market: `${import.meta.env.BASE_URL}assets/director-optimized.webp`,
   social: `${import.meta.env.BASE_URL}assets/social-optimized.webp`,
 }
 
 export const expertPosters: Partial<Record<ExpertId, string>> = {
+  content: contentPoster,
   market: directorPoster,
   social: socialPoster,
 }
 
 export const expertVideoOrigins: Partial<Record<ExpertId, string>> = {
+  content: `${import.meta.env.BASE_URL}assets/content.webm`,
   market: `${import.meta.env.BASE_URL}assets/director.webm`,
   social: `${import.meta.env.BASE_URL}assets/social.webm`,
 }
@@ -135,6 +139,7 @@ const videoBase = import.meta.env.VITE_ASSET_REVISION
   : `${import.meta.env.BASE_URL}assets/`
 
 export const expertVideos: Partial<Record<ExpertId, string>> = {
+  content: `${videoBase}content.webm`,
   market: `${videoBase}director.webm`,
   social: `${videoBase}social.webm`,
 }
@@ -212,4 +217,10 @@ export function getExpert(id: ExpertId) {
 export function expertLabel(id: ExpertId) {
   const expert = getExpert(id)
   return `${expert.name}·${expert.role}`
+}
+
+export const expertGreetings: Partial<Record<ExpertId, string>> = {
+  market: "老板，今天要完成什么工作？",
+  content: "今天想创作什么内容？我来帮你实现。",
+  social: "今天的社媒运营，想从哪里开始？",
 }

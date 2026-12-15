@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { experts, expertAnimations, expertPosters, expertVideos, expertVideoOrigins, type ExpertId } from "@/data/experts"
+import { experts, expertGreetings, expertAnimations, expertPosters, expertVideos, expertVideoOrigins, type ExpertId } from "@/data/experts"
 import { finalRoleCards as roles } from "@/data/final-roles"
 import { ExpertAnimation } from "@/components/ExpertAnimation"
 import { ExpertDirectory } from "@/components/ExpertDirectory"
@@ -91,7 +91,7 @@ export function FinalRoleSwitcher({ playback, value, onValueChange }: {
             </DialogTrigger>
           </div>
         </div>
-        <h1 aria-hidden={expanded}>老板，今天要完成什么工作？</h1>
+        <h1 aria-hidden={expanded}>{expertGreetings[value] ?? "今天有什么需要我帮忙的？"}</h1>
       </div>
       <ExpertDirectory value={draft} onValueChange={setDraft} search={search} onSearchChange={setSearch}
         onConfirm={() => { select(draft); setDialogOpen(false) }} finalFocus={trigger} />

@@ -5,8 +5,9 @@ import { finalAssets as f } from "@/data/final-assets"
 import { finalChannels, finalConclusions, type FinalModule } from "@/data/final-navigation"
 import type { ExpertId } from "@/data/experts"
 import { presetPeriod } from "@/data/dashboard-mock"
-import { homePrompts } from "@/data/home-prompts"
+import { expertPrompts } from "@/data/home-prompts"
 import { ExpertSelect } from "@/components/ExpertSelect"
+import { AigcContentDashboard } from "./AigcContentDashboard"
 import { FinalRoleSwitcher } from "./FinalRoleSwitcher"
 import { FinalFloatingComposer } from "./FinalFloatingComposer"
 import { Glyph } from "@/components/v2/V2Shared"
@@ -98,7 +99,7 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
           <FinalRoleSwitcher key={directSwitch} playback={playback} value={role} onValueChange={setRole} />
         </div>
         <FinalFloatingComposer home expertId={role} onSend={onSend} value={draft} onValueChange={setDraft}
-          suggestions={homePrompts}
+          suggestions={expertPrompts[role]}
           compactRoleControl={<ExpertSelect avatarOnly value={role} onValueChange={switchFromPicker} />}
           compactSendIcon={f.compactSendIcon}
           roleControl={<ExpertSelect value={role} onValueChange={switchFromPicker} />} />
@@ -108,7 +109,7 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
           </Button>)}
         </div>
       </section>
-      <div className="final-dashboard-grid">
+      {role === "content" ? <AigcContentDashboard /> : <div className="final-dashboard-grid">
         <div className="final-primary-column">
           <Card className="final-card final-data">
             <div className="final-card-heading">
@@ -189,7 +190,7 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
             </div>
           </Card>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
