@@ -83,7 +83,7 @@ export function AppShell({
           <div className="brand-row">
             <a
               className="brand"
-              href={import.meta.env.BASE_URL}
+              href={`${import.meta.env.BASE_URL}?version=1`}
               onClick={(e) => {
                 e.preventDefault()
                 onNavigate("dashboard")
@@ -132,7 +132,7 @@ export function AppShell({
                             <a
                               href={
                                 import.meta.env.BASE_URL +
-                                (target === "dashboard" ? "" : target)
+                                (target === "dashboard" ? "" : target) + "?version=1"
                               }
                             />
                           ) : undefined
@@ -162,7 +162,7 @@ export function AppShell({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       className="menu-item chat-back"
-                      render={<a href={import.meta.env.BASE_URL} />}
+                      render={<a href={`${import.meta.env.BASE_URL}?version=1`} />}
                       onClick={(event) => navigate(event, "dashboard")}
                     >
                       <Icon name="imgHugeiconsStrokeRoundedArrowsArrowLeft02" />

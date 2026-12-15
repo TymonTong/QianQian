@@ -221,7 +221,7 @@ export function V2Shell({
                   />
               </div>
             </div>
-            <nav aria-label={navigation ? "最终版本主导航" : `${prototypeVersionLabels[version]}主导航`} className="v2-main-nav">
+            <nav aria-label={`${prototypeVersionLabels[navigation ? "5" : version]}主导航`} className="v2-main-nav">
               <SidebarMenu className="gap-1">
                 {(navigation?.items ?? mainMenu).map((item, index) => {
                   const target = "page" in item ? item.page : undefined

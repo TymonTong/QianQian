@@ -12,7 +12,7 @@ export const prototypeVersionLabels: Record<PrototypeVersion, string> = {
   "2": "版本1",
   "3": "版本2",
   "4": "版本3",
-  "5": "最终版本",
+  "5": "版本V1.1",
 }
 const versions = (Object.keys(prototypeVersionLabels) as PrototypeVersion[]).map((value) => ({
   value,

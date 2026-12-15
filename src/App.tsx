@@ -13,7 +13,7 @@ const FinalPrototype = lazy(() => import("./components/final/FinalPrototype"))
 const VersionTwo = lazy(() => import("./components/v2/VersionTwo"))
 const getVersion = (): PrototypeVersion => {
   const version = new URLSearchParams(window.location.search).get("version")
-  return version === "2" || version === "3" || version === "4" || version === "5" ? version : "1"
+  return version === "1" || version === "2" || version === "3" || version === "4" || version === "5" ? version : "5"
 }
 
 export type Page = "dashboard" | "chat" | "chat2"
@@ -46,7 +46,7 @@ export default function App() {
   function updateAddress(next: Page, nextVersion: PrototypeVersion) {
     const url = new URL(window.location.href)
     url.pathname = import.meta.env.BASE_URL + pagePaths[next]
-    if (nextVersion !== "1") url.searchParams.set("version", nextVersion)
+    if (nextVersion !== "5") url.searchParams.set("version", nextVersion)
     else url.searchParams.delete("version")
     window.history.pushState({}, "", url)
   }
