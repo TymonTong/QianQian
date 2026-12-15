@@ -49,6 +49,7 @@ export default function FinalPrototype({ page, onNavigate, versionControl }: {
     >
       {page === "chat" ? (
         <V2Conversation key={conversation} prompt={prompt} overlayScroll composerProps={{
+          enableUploads: true,
           expertId: activeExpert,
           suggestions: expertPrompts[activeExpert],
           roleControl: <ExpertSelect value={activeExpert} onValueChange={setActiveExpert} />,

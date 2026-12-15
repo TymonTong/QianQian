@@ -21,6 +21,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { Glyph } from "./V2Shared"
+import { ComposerUploadMenu, ComposerAttachmentList } from "./ComposerUploadMenu"
+import { useComposerAttachments } from "@/hooks/use-composer-attachments"
+import { useComposerAutosize } from "@/hooks/use-composer-autosize"
 
 const platforms = [
   ["LinkedIn", a.composer.imgImage13513452],
@@ -41,7 +44,9 @@ export function V2Composer({
   compactRoleControl,
   compactSendIcon,
   suggestions,
+  enableUploads = false,
 }: {
+  enableUploads?: boolean
   suggestions?: readonly string[]
   compactRoleControl?: ReactNode
   compactSendIcon?: string
@@ -59,6 +64,9 @@ export function V2Composer({
   const [files, setFiles] = useState<string[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const { attachments, addFiles, removeFile, clearFiles } = useComposerAttachments()
+  useComposerAutosize(rootRef, textareaRef, enableUploads, draft, attachments.length > 0)
   const [suggestion, setSuggestion] = useState({ index: 0, animate: false })
   const [previousSuggestions, setPreviousSuggestions] = useState(suggestions)
   if (previousSuggestions !== suggestions) {
@@ -84,15 +92,21 @@ export function V2Composer({
     if (draft.trim()) {
       onSend(draft.trim())
       setDraft("")
+      if (enableUploads) clearFiles()
     }
   }
   return (
-    <div className={`v2-composer ${home ? "v2-composer--home" : ""}`}>
+    <div ref={rootRef} data-uploads={enableUploads} className={`v2-composer ${home ? "v2-composer--home" : ""}`}
+      onDragOver={(event) => { if (enableUploads && event.dataTransfer.types.includes("Files")) event.preventDefault() }}
+      onDrop={(event) => { if (enableUploads && event.dataTransfer.files.length) { event.preventDefault(); addFiles(Array.from(event.dataTransfer.files)) } }}
+      onPaste={(event) => { if (enableUploads && event.clipboardData.files.length) { event.preventDefault(); addFiles(Array.from(event.clipboardData.files)) } }}>
       <InputGroup className="v2-composer-field has-disabled:bg-background has-disabled:opacity-100 has-[[data-slot=input-group-control]:focus-visible]:ring-0"
         onClick={(event) => {
           if (!(event.target as HTMLElement).closest("button,input,textarea,a,[role=combobox],[role=option]")) textareaRef.current?.focus()
         }}>
         {compactRoleControl}
+        <div className="v2-composer-body">
+        {enableUploads && attachments.length > 0 && <ComposerAttachmentList attachments={attachments} onRemove={removeFile} />}
         <InputGroupTextarea
           ref={textareaRef}
           rows={1}
@@ -116,13 +130,14 @@ export function V2Composer({
         />
         {suggestionCount > 0 && !draft && (
           <div className="v2-suggested-placeholder" aria-hidden="true">
-            <div className="v2-suggestion-track" data-animate={suggestion.animate} style={{ transform: `translateY(-${suggestion.index * 20}px)` }}>
+            <div className="v2-suggestion-track" data-animate={suggestion.animate} style={{ transform: `translateY(-${suggestion.index * 24}px)` }}>
               {[...suggestions!, suggestions![0]].map((text, index) => <span key={index}>{text}</span>)}
             </div>
           </div>
         )}
+        </div>
         <InputGroupAddon align="block-end" className="v2-composer-toolbar">
-          <InputGroupButton
+          {enableUploads ? <ComposerUploadMenu onFiles={addFiles} /> : <><InputGroupButton
             size="icon-sm"
             aria-label="添加附件"
             onClick={() => fileRef.current?.click()}
@@ -140,6 +155,7 @@ export function V2Composer({
               )
             }
           />
+          </>}
           {roleControl}
           {files.length > 0 && (
             <span className="v2-file-count" title={files.join("、")}>

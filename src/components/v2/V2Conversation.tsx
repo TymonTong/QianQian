@@ -170,7 +170,7 @@ function AssistantHeader({ expert = false }: { expert?: boolean }) {
 export function V2Conversation({ prompt, overlayScroll = false, composerProps }: {
   prompt: string
   overlayScroll?: boolean
-  composerProps?: Pick<ComponentProps<typeof V2Composer>, "expertId" | "suggestions" | "roleControl">
+  composerProps?: Pick<ComponentProps<typeof V2Composer>, "expertId" | "suggestions" | "roleControl" | "enableUploads">
 }) {
   const [messages, setMessages] = useState<string[]>([])
   return (

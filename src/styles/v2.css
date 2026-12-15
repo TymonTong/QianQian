@@ -156,3 +156,5 @@
 .v2-shell--compact .v2-primary-sidebar .v2-menu-button[data-active]:not(:hover) { background:var(--border); }
 .v2-shell--compact .v2-primary-sidebar .v2-main-menu-label { opacity:1; }
 .v2-shell--compact .v2-dashboard-columns { max-width:1640px; margin-inline:auto; }
+
+.v2-composer-body { width:100%; min-width:0; }

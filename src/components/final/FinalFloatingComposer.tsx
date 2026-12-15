@@ -34,7 +34,12 @@ export function FinalFloatingComposer(props: ComponentProps<typeof V2Composer>) 
       element.style.setProperty("--dock-progress", String(progress))
       element.dataset.docked = String(progress === 1)
       host.style.setProperty("--final-header-opacity", String(Math.min(1, scroller.scrollTop / 48)))
-      slot.style.height = element.querySelector(".v2-data-connections") ? "140px" : "100px"
+      const composer = element.querySelector<HTMLElement>(".v2-composer")!
+      const expandedHeight = parseFloat(getComputedStyle(composer).getPropertyValue("--composer-expanded-height")) || 100
+      const fieldHeight = progress === 0 ? element.querySelector(".v2-composer-field")!.getBoundingClientRect().height : expandedHeight
+      const reservedHeight = fieldHeight + (element.querySelector(".v2-data-connections") ? 40 : 0)
+      slot.style.height = `${reservedHeight}px`
+      slot.closest<HTMLElement>(".v2-dashboard-hero")?.style.setProperty("--composer-reserved-height", `${reservedHeight}px`)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
     const observer = new ResizeObserver(schedule)
@@ -55,7 +60,7 @@ export function FinalFloatingComposer(props: ComponentProps<typeof V2Composer>) 
     <div ref={mount} className="final-composer-placeholder" />
     {host && createPortal(
       <div ref={floating} className="final-floating-composer">
-        <V2Composer {...props} />
+        <V2Composer {...props} enableUploads />
       </div>, host,
     )}
   </>
