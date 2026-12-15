@@ -201,7 +201,7 @@
 }
 
 .final-aigc-content { padding:0 24px; display:flex; flex-direction:column; gap:24px; min-width:0; }
-.final-shell .final-aigc-tasks { height:200px; }
+.final-shell .final-aigc-tasks { height:188px; }
 .final-aigc-tasks [data-slot=tabs-list] { height:30px; }
 .final-aigc-tasks [data-slot=tabs-trigger] { padding-inline:10px; }
 .final-aigc-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
