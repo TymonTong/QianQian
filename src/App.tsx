@@ -9,10 +9,11 @@ import {
 } from "./components/VersionSelect"
 import { Skeleton } from "./components/ui/skeleton"
 
+const FinalPrototype = lazy(() => import("./components/final/FinalPrototype"))
 const VersionTwo = lazy(() => import("./components/v2/VersionTwo"))
 const getVersion = (): PrototypeVersion => {
   const version = new URLSearchParams(window.location.search).get("version")
-  return version === "2" || version === "3" || version === "4" ? version : "1"
+  return version === "2" || version === "3" || version === "4" || version === "5" ? version : "1"
 }
 
 export type Page = "dashboard" | "chat" | "chat2"
@@ -74,12 +75,20 @@ export default function App() {
           </div>
         }
       >
-        <VersionTwo
-          version={version}
-          page={page === "dashboard" ? "dashboard" : "chat"}
-          onNavigate={navigate}
-          versionControl={versionControl}
-        />
+        {version === "5" ? (
+          <FinalPrototype
+            page={page === "dashboard" ? "dashboard" : "chat"}
+            onNavigate={navigate}
+            versionControl={versionControl}
+          />
+        ) : (
+          <VersionTwo
+            version={version}
+            page={page === "dashboard" ? "dashboard" : "chat"}
+            onNavigate={navigate}
+            versionControl={versionControl}
+          />
+        )}
       </Suspense>
     )
   return (

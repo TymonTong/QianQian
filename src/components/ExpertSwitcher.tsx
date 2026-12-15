@@ -71,7 +71,7 @@ function ExpertCardContent({
         )}
       </span>
       <span className="expert-card-caption">
-        <span className="font-medium">芊芊</span>
+        <span className="font-medium">{expert.name}</span>
         <span className="text-xs leading-4 text-muted-foreground">
           {expert.role}
         </span>
@@ -332,7 +332,7 @@ export function ExpertSwitcher({
                 <Button
                   variant="secondary"
                   className="expert-role"
-                  aria-label={`当前专家：${selected.role}，点击切换`}
+                  aria-label={`当前专家：${selected.name}，${selected.role}，点击切换`}
                   onClick={openFromButton}
                 >
                   {selected.role}
@@ -356,7 +356,7 @@ export function ExpertSwitcher({
           aria-live="polite"
           aria-hidden={loading}
         >
-          当前对话专家：芊芊，{selected.role}
+          当前对话专家：{selected.name}，{selected.role}
         </span>
         <ExpertDirectory
           value={directoryDraft}

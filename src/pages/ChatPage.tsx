@@ -68,8 +68,8 @@ export function ChatPage({
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               className="px-4 pt-4"
-              aria-label="向芊芊提问"
-              placeholder="向 芊芊 提问..."
+              aria-label={`向${experts.find((expert) => expert.id === selectedExpert)!.name}提问`}
+              placeholder={`向 ${experts.find((expert) => expert.id === selectedExpert)!.name} 提问...`}
             />
             <InputGroupAddon
               align="block-end"

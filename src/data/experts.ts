@@ -18,7 +18,8 @@ const avatar = (name: string) => avatarImages[`../assets/avatars/${name}.webp`]
 export const experts = [
   {
     id: "market",
-    role: "海外市场总监",
+    name: "芊芊",
+    role: "团队总监",
     image: portrait("75b73"),
     tint: "#daffe8",
     imageWidth: 158,
@@ -27,7 +28,8 @@ export const experts = [
   },
   {
     id: "content",
-    role: "内容策划专家",
+    name: "小林",
+    role: "AIGC内容运营",
     image: portrait("c1da2"),
     tint: "#e2daff",
     imageWidth: 149.333,
@@ -36,7 +38,8 @@ export const experts = [
   },
   {
     id: "social",
-    role: "社媒运营专家",
+    name: "Aina",
+    role: "社媒运营",
     image: portrait("43980"),
     tint: "#ffdecc",
     imageWidth: 149,
@@ -45,6 +48,7 @@ export const experts = [
   },
   {
     id: "resources",
+    name: "Ryan",
     role: "全球资源管理专家",
     image: portrait("0b585"),
     tint: "#ccf6ff",
@@ -54,7 +58,8 @@ export const experts = [
   },
   {
     id: "data",
-    role: "数据分析师",
+    name: "Siti",
+    role: "市场研究",
     image: portrait("178d5"),
     tint: "#e9e9f5",
     imageWidth: 149.333,
@@ -65,30 +70,35 @@ export const experts = [
     [
       {
         id: "business",
-        role: "海外商务代表",
+        name: "Daniel",
+        role: "客户开发",
         image: portrait("b60aa"),
         tint: "#e1f7f1",
       },
       {
         id: "legal",
+        name: "Sofia",
         role: "法务专家",
         image: portrait("e4224"),
         tint: "#eee6f7",
       },
       {
         id: "customer",
-        role: "客服专员",
-        image: portrait("2a9a3"),
+        name: "Arif",
+        role: "询盘接待",
+        image: portrait("0b585"),
         tint: "#e5f1ff",
       },
       {
         id: "product",
+        name: "Ethan",
         role: "产品专家",
         image: portrait("b8497"),
         tint: "#e6f1ff",
       },
       {
         id: "after-sales",
+        name: "Leo",
         role: "售后服务专家",
         image: portrait("8bffc"),
         tint: "#fff0df",
@@ -134,7 +144,7 @@ export const expertDirectory = (
     {
       id: "market",
       avatar: avatar("69087"),
-      description: "分析海外市场与竞争格局，制定市场进入策略和业务增长计划。",
+      description: "统筹团队工作，分配角色任务，协调业务推进并跟踪目标完成情况。",
     },
     {
       id: "business",
@@ -150,7 +160,7 @@ export const expertDirectory = (
     },
     {
       id: "customer",
-      avatar: avatar("2a9a3"),
+      avatar: avatar("388f9"),
       description: "解答产品与订单咨询，及时响应客户需求，提供多语言沟通支持。",
     },
     {
@@ -175,7 +185,7 @@ export const expertDirectory = (
       id: "data",
       avatar: avatar("50407"),
       description:
-        "整合业务与营销数据，分析关键指标和变化趋势，为运营决策提供依据。",
+        "研究目标市场、行业趋势与竞争格局，为市场进入和业务决策提供依据。",
     },
     {
       id: "resources",
@@ -194,3 +204,12 @@ export const expertDirectory = (
   ...experts.find((expert) => expert.id === entry.id)!,
   ...entry,
 }))
+
+export function getExpert(id: ExpertId) {
+  return experts.find((expert) => expert.id === id)!
+}
+
+export function expertLabel(id: ExpertId) {
+  const expert = getExpert(id)
+  return `${expert.name}·${expert.role}`
+}

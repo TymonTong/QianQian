@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { assets } from "@/data/assets"
+import { useState, type ComponentProps } from "react"
+import { expertDirectory, getExpert } from "@/data/experts"
 import { v2Assets as a } from "@/data/v2-assets"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/collapsible"
 import { V2Composer } from "./V2Composer"
 import { Glyph } from "./V2Shared"
+import { PageScrollArea } from "@/components/PageScrollArea"
 
 const ratios = [
   ["智能", a.chat.imgHugeiconsStrokeRoundedInterfaceFullScreen],
@@ -144,15 +145,16 @@ function GenerationSettings() {
 }
 
 function AssistantHeader({ expert = false }: { expert?: boolean }) {
+  const person = getExpert(expert ? "content" : "market")
   return (
     <div className="v2-assistant-header">
       <Avatar className="v2-message-avatar">
         <AvatarImage
-          src={expert ? a.chat.img041 : assets.dashboard.imgImage174}
-          alt={expert ? "Aina" : "芊芊"}
+          src={expertDirectory.find((entry) => entry.id === person.id)!.avatar}
+          alt={person.name}
         />
       </Avatar>
-      <strong>{expert ? "Aina" : "芊芊"}</strong>
+      <strong>{person.name}</strong>
       <img
         className="v2-speaker-separator"
         src={a.chat.imgVector6101}
@@ -160,16 +162,20 @@ function AssistantHeader({ expert = false }: { expert?: boolean }) {
         width={1}
         height={12}
       />
-      <span>{expert ? "内容素材专家" : "市场运营总监"}</span>
+      <span>{person.role}</span>
     </div>
   )
 }
 
-export function V2Conversation({ prompt }: { prompt: string }) {
+export function V2Conversation({ prompt, overlayScroll = false, composerProps }: {
+  prompt: string
+  overlayScroll?: boolean
+  composerProps?: Pick<ComponentProps<typeof V2Composer>, "expertId" | "suggestions" | "roleControl">
+}) {
   const [messages, setMessages] = useState<string[]>([])
   return (
     <section className="v2-conversation" aria-label="芊芊 agent 对话">
-      <div className="v2-message-scroll">
+      <PageScrollArea overlay={overlayScroll} className="v2-message-scroll">
         <div className="v2-messages">
           <div className="v2-user-message">{prompt}</div>
           <article className="v2-assistant-message">
@@ -177,7 +183,7 @@ export function V2Conversation({ prompt }: { prompt: string }) {
             <div className="v2-assistant-body">
               <ProcessDisclosure />
               <p>
-                好的，需求已经收到，我会请我们专业的内容素材专家来帮您完成这个需求
+                好的，需求已经收到，我会请{getExpert("content").role}{getExpert("content").name}来帮您完成这个需求。
               </p>
             </div>
           </article>
@@ -204,9 +210,10 @@ export function V2Conversation({ prompt }: { prompt: string }) {
             </div>
           ))}
         </div>
-      </div>
+      </PageScrollArea>
       <div className="v2-conversation-composer">
         <V2Composer
+          {...composerProps}
           onSend={(message) => {
             setMessages((values) => [...values, message])
             requestAnimationFrame(() => {

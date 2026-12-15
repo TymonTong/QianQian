@@ -65,7 +65,7 @@ export function PortraitExpertWelcome({
               className="h-9 w-fit gap-1 rounded-full"
             />
           }
-          aria-label={`当前专家：${expert.role}，点击切换`}
+          aria-label={`当前专家：${expert.name}，${expert.role}，点击切换`}
         >
           {expert.role}
           <Icon name="imgHugeiconsStrokeRoundedArrowsArrowRight2" />

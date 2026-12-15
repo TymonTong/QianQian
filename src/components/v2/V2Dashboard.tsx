@@ -3,7 +3,7 @@ import { format } from "date-fns"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { v2Assets as a } from "@/data/v2-assets"
 import { assets } from "@/data/assets"
-import { expertAnimations, expertPosters, expertVideos, expertVideoOrigins } from "@/data/experts"
+import { expertAnimations, expertPosters, expertVideos, expertVideoOrigins, expertLabel } from "@/data/experts"
 import { ExpertAnimation } from "@/components/ExpertAnimation"
 import { presetPeriod } from "@/data/dashboard-mock"
 import { Card } from "@/components/ui/card"
@@ -213,7 +213,7 @@ export function V2Dashboard({ onSend, playback }: { onSend: (message: string) =>
     <div className="v2-dashboard">
       <section className="v2-dashboard-hero" aria-label="芊芊工作助手">
         <div className="v2-hero-intro">
-          <div className="v2-hero-person" role="img" aria-label="芊芊，海外市场总监">
+          <div className="v2-hero-person" role="img" aria-label={expertLabel("market")}>
             <ExpertAnimation
               playback={playback}
               video={expertVideos.market!}

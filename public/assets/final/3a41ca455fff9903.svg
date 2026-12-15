@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2080" height="516" viewBox="0 0 2080 516" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Union" opacity="0.8" filter="url(#filter0_f_0_591)">
+<path d="M1880 286C1880 302.569 1503.92 316 1040 316C576.081 316 200 302.569 200 286V200H1880V286Z" fill="url(#paint0_linear_0_591)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_591" x="0" y="0" width="2080" height="516" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_0_591"/>
+</filter>
+<linearGradient id="paint0_linear_0_591" x1="200" y1="258" x2="1880" y2="258" gradientUnits="userSpaceOnUse">
+<stop stop-color="#22FFE7"/>
+<stop offset="0.5" stop-color="#2FFF7C"/>
+<stop offset="1" stop-color="#2FB6FF"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,5 +1,6 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { v2Assets as a } from "@/data/v2-assets"
+import { getExpert, type ExpertId } from "@/data/experts"
 import {
   InputGroup,
   InputGroupAddon,
@@ -35,7 +36,17 @@ export function V2Composer({
   onSend,
   value,
   onValueChange,
+  roleControl,
+  expertId,
+  compactRoleControl,
+  compactSendIcon,
+  suggestions,
 }: {
+  suggestions?: readonly string[]
+  compactRoleControl?: ReactNode
+  compactSendIcon?: string
+  expertId?: ExpertId
+  roleControl?: ReactNode
   home?: boolean
   onSend: (message: string) => void
   value?: string
@@ -47,6 +58,23 @@ export function V2Composer({
   const [connections, setConnections] = useState(true)
   const [files, setFiles] = useState<string[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const [suggestion, setSuggestion] = useState({ index: 0, animate: false })
+  const suggestionCount = suggestions?.length ?? 0
+  const currentSuggestion = suggestionCount ? suggestions![suggestion.index % suggestionCount] : undefined
+  useEffect(() => {
+    if (suggestionCount < 2) return
+    const timer = window.setInterval(() => {
+      setSuggestion((previous) => ({ index: previous.index + 1, animate: true }))
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [suggestionCount])
+  useEffect(() => {
+    if (!suggestionCount || suggestion.index < suggestionCount) return
+    const timer = window.setTimeout(() => setSuggestion({ index: 0, animate: false }), 300)
+    return () => window.clearTimeout(timer)
+  }, [suggestion.index, suggestionCount])
+  const expert = getExpert(expertId ?? (home ? "market" : "content"))
   function send() {
     if (draft.trim()) {
       onSend(draft.trim())
@@ -55,13 +83,19 @@ export function V2Composer({
   }
   return (
     <div className={`v2-composer ${home ? "v2-composer--home" : ""}`}>
-      <InputGroup className="v2-composer-field has-[[data-slot=input-group-control]:focus-visible]:ring-0">
+      <InputGroup className="v2-composer-field has-disabled:bg-background has-disabled:opacity-100 has-[[data-slot=input-group-control]:focus-visible]:ring-0"
+        onClick={(event) => {
+          if (!(event.target as HTMLElement).closest("button,input,textarea,a,[role=combobox],[role=option]")) textareaRef.current?.focus()
+        }}>
+        {compactRoleControl}
         <InputGroupTextarea
+          ref={textareaRef}
           rows={1}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          aria-label={home ? "向芊芊提问" : "向 Aina 提问"}
-          placeholder={home ? "向 芊芊 提问..." : "向 Aina 提问..."}
+          aria-label={`向${expert.name}提问`}
+          placeholder={suggestionCount ? undefined : `向 ${expert.name} 提问...`}
+          aria-placeholder={currentSuggestion}
           className="v2-input-textarea"
           onKeyDown={(event) => {
             if (
@@ -70,10 +104,18 @@ export function V2Composer({
               !event.nativeEvent.isComposing
             ) {
               event.preventDefault()
-              send()
+              if (!draft.trim() && currentSuggestion) setDraft(currentSuggestion)
+              else send()
             }
           }}
         />
+        {suggestionCount > 0 && !draft && (
+          <div className="v2-suggested-placeholder" aria-hidden="true">
+            <div className="v2-suggestion-track" data-animate={suggestion.animate} style={{ transform: `translateY(-${suggestion.index * 20}px)` }}>
+              {[...suggestions!, suggestions![0]].map((text, index) => <span key={index}>{text}</span>)}
+            </div>
+          </div>
+        )}
         <InputGroupAddon align="block-end" className="v2-composer-toolbar">
           <InputGroupButton
             size="icon-sm"
@@ -93,6 +135,7 @@ export function V2Composer({
               )
             }
           />
+          {roleControl}
           {files.length > 0 && (
             <span className="v2-file-count" title={files.join("、")}>
               已添加 {files.length} 个附件
@@ -118,11 +161,13 @@ export function V2Composer({
               variant="default"
               className="v2-send-button"
               aria-label="发送消息"
+              disabled={!draft.trim()}
               onClick={send}
             >
               <Glyph
                 src={a.composer.imgHugeiconsStrokeRoundedArrowsArrowUp02}
               />
+              {compactSendIcon && <Glyph src={compactSendIcon} />}
             </InputGroupButton>
           </div>
         </InputGroupAddon>

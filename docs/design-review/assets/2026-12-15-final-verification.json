@@ -1,0 +1,427 @@
+{
+  "metrics": [
+    {
+      "sel": ".final-credits",
+      "x": 1813.125,
+      "y": 14,
+      "w": 82.875,
+      "h": 36,
+      "size": "12px",
+      "line": "16px",
+      "padding": "3px 13px",
+      "gap": "4px",
+      "borderRadius": "10px"
+    },
+    {
+      "sel": ".final-metric-comparison",
+      "x": 332,
+      "y": 744,
+      "w": 136.828125,
+      "h": 16,
+      "size": "12px",
+      "line": "16px",
+      "padding": "0px",
+      "gap": "4px",
+      "borderRadius": "0px"
+    },
+    {
+      "sel": ".final-metric-value > span",
+      "x": 351.75,
+      "y": 698,
+      "w": 11.8125,
+      "h": 24,
+      "size": "12px",
+      "line": "16px",
+      "padding": "4px 0px",
+      "gap": "normal",
+      "borderRadius": "0px"
+    },
+    {
+      "sel": ".final-quick-value strong",
+      "x": 1525,
+      "y": 640,
+      "w": 12.609375,
+      "h": 32,
+      "size": "24px",
+      "line": "32px",
+      "padding": "0px",
+      "gap": "normal",
+      "borderRadius": "0px"
+    },
+    {
+      "sel": ".final-acquisition",
+      "x": 1496,
+      "y": 812,
+      "w": 400,
+      "h": 282,
+      "size": "14px",
+      "line": "20px",
+      "padding": "0px",
+      "gap": "0px",
+      "borderRadius": "18px"
+    },
+    {
+      "sel": ".final-acquisition-copy button",
+      "x": 1512,
+      "y": 1042,
+      "w": 77.109375,
+      "h": 36,
+      "size": "14px",
+      "line": "20px",
+      "padding": "0px 10px",
+      "gap": "6px",
+      "borderRadius": "10px"
+    },
+    {
+      "sel": ".v2-dashboard-hero",
+      "x": 620,
+      "y": 64,
+      "w": 960,
+      "h": 484,
+      "size": "14px",
+      "line": "20px",
+      "padding": "56px 0px 0px",
+      "gap": "normal",
+      "borderRadius": "0px"
+    },
+    {
+      "sel": ".v2-composer-field",
+      "x": 620,
+      "y": 280,
+      "w": 960,
+      "h": 100,
+      "size": "14px",
+      "line": "20px",
+      "padding": "9px",
+      "gap": "16px",
+      "borderRadius": "22px"
+    },
+    {
+      "sel": ".final-data",
+      "x": 304,
+      "y": 548,
+      "w": 1168,
+      "h": 240,
+      "size": "14px",
+      "line": "20px",
+      "padding": "11px 15px 15px",
+      "gap": "12px",
+      "borderRadius": "18px"
+    },
+    {
+      "sel": ".final-quick",
+      "x": 1496,
+      "y": 548,
+      "w": 400,
+      "h": 240,
+      "size": "14px",
+      "line": "20px",
+      "padding": "11px 15px 15px",
+      "gap": "12px",
+      "borderRadius": "18px"
+    },
+    {
+      "sel": ".final-conversion",
+      "x": 304,
+      "y": 812,
+      "w": 1168,
+      "h": 934,
+      "size": "14px",
+      "line": "20px",
+      "padding": "11px 15px 15px",
+      "gap": "12px",
+      "borderRadius": "18px"
+    },
+    {
+      "sel": ".final-advice",
+      "x": 320,
+      "y": 1264,
+      "w": 1136,
+      "h": 466,
+      "size": "14px",
+      "line": "20px",
+      "padding": "0px 16px 16px",
+      "gap": "normal",
+      "borderRadius": "10px"
+    },
+    {
+      "sel": ".final-dashboard-grid",
+      "x": 280,
+      "y": 548,
+      "w": 1640,
+      "h": 1198,
+      "size": "14px",
+      "line": "20px",
+      "padding": "0px 24px",
+      "gap": "24px",
+      "borderRadius": "0px"
+    },
+    {
+      "sel": ".final-summary-label",
+      "x": 457,
+      "y": 1324,
+      "w": 63.109375,
+      "h": 24,
+      "size": "14px",
+      "line": "20px",
+      "padding": "2px 4px",
+      "gap": "4px",
+      "borderRadius": "6px"
+    }
+  ],
+  "images": [
+    {
+      "src": "data:image/webp;base64,UklGRqAQAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSB8FAAAB8HDbtmnbtq3rz6XW1se0bSzbt",
+      "loaded": true,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "src": "/assets/v2/443322842627c5ae.svg",
+      "loaded": true,
+      "w": 72,
+      "h": 24
+    },
+    {
+      "src": "/assets/v2/84b89a5d82c47e5d.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/final/a758c7f42548dcb6.png",
+      "loaded": true,
+      "w": 173,
+      "h": 129.75
+    },
+    {
+      "src": "/assets/final/b805e75ba34ffe04.png",
+      "loaded": true,
+      "w": 175,
+      "h": 131
+    },
+    {
+      "src": "/assets/final/000ea51415247a8b.png",
+      "loaded": true,
+      "w": 167,
+      "h": 125
+    },
+    {
+      "src": "/assets/final/fc94f3039fe04838.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/190cf65daadb4334.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "data:image/webp;base64,UklGRqAQAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSB8FAAAB8HDbtmnbtq3rz6XW1se0bSzbt",
+      "loaded": true,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "src": "/assets/v2/c86d45d3ec1c421a.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/c86d45d3ec1c421a.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/ac4dd455b5b7142a.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/8242847903c5bea7.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/8cdceaf10d15ae9a.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/39d1ed6fe3608151.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/c0fc2c38afbb9e43.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/c7ae5f5d89d3aae7.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/6c321f597737bfb8.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/5c1de6062eaa822d.png",
+      "loaded": true,
+      "w": 15,
+      "h": 15
+    },
+    {
+      "src": "/assets/v2/5d44875267dad440.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/0f299d310576924e.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/01dee78f35b362a4.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/e24ef5a5eb308ce4.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/a7d7ccc6f01dc061.svg",
+      "loaded": true,
+      "w": 12,
+      "h": 12
+    },
+    {
+      "src": "/assets/final/d442426331ac50ad.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/final/d442426331ac50ad.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/final/b07b4334c1104a0d.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/final/d442426331ac50ad.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/c86d45d3ec1c421a.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/final/f7b52af42589a9aa.svg",
+      "loaded": true,
+      "w": 216,
+      "h": 44
+    },
+    {
+      "src": "/assets/final/f7b52af42589a9aa.svg",
+      "loaded": true,
+      "w": 216,
+      "h": 44
+    },
+    {
+      "src": "/assets/final/f7b52af42589a9aa.svg",
+      "loaded": true,
+      "w": 216,
+      "h": 44
+    },
+    {
+      "src": "/assets/final/5305b26d971a2d96.svg",
+      "loaded": true,
+      "w": 216,
+      "h": 28
+    },
+    {
+      "src": "/assets/final/a342b5ad94171841.png",
+      "loaded": true,
+      "w": 139,
+      "h": 92.65625
+    },
+    {
+      "src": "/assets/v2/569da2ca0f000756.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/37af95f1c7a00b53.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/ceff450f9ec56473.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/v2/7cf03e2da548a5ab.svg",
+      "loaded": true,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "src": "/assets/acquisition-artwork.png",
+      "loaded": true,
+      "w": 420,
+      "h": 110
+    }
+  ],
+  "columns": [
+    56,
+    160,
+    99.5,
+    99.5,
+    160,
+    120,
+    99.5,
+    99.5,
+    240
+  ],
+  "rows": [
+    48,
+    64,
+    64,
+    64,
+    48,
+    48
+  ]
+}

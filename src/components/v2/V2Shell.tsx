@@ -26,10 +26,29 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { UserAvatar } from "@/components/shared"
+import { PageScrollArea } from "@/components/PageScrollArea"
 import { Glyph, IconAction } from "./V2Shared"
 
 type V2Page = "dashboard" | "chat"
-const mainMenu = [
+type MainNavigationItem = { id?: string; label: string; icon: string; activeIcon?: string; page?: V2Page }
+export type V2Navigation = {
+  items: readonly MainNavigationItem[]
+  active: string
+  onSelect: (id: string) => void
+  secondary?: {
+    title: string
+    items: readonly (readonly [string, string | ReactNode])[]
+    selected: string
+    onSelect: (label: string) => void
+    showFirstTask?: boolean
+  }
+  className?: string
+  footer?: ReactNode
+  decoration?: ReactNode
+  header?: ReactNode
+  overlayScroll?: boolean
+}
+const mainMenu: readonly MainNavigationItem[] = [
   {
     label: "工作台",
     icon: a.sidebar.imgHugeiconsStrokeRoundedInterfaceHome03,
@@ -115,6 +134,7 @@ export function V2Shell({
   onNavigate,
   onNewChat,
   versionControl,
+  navigation,
   children,
 }: {
   version: "2" | "3" | "4"
@@ -122,6 +142,7 @@ export function V2Shell({
   onNavigate: (page: V2Page) => void
   onNewChat: () => void
   versionControl: ReactNode
+  navigation?: V2Navigation
   children: ReactNode
 }) {
   const classic = version === "2"
@@ -129,9 +150,16 @@ export function V2Shell({
   const [navigationOpen, setNavigationOpen] = useState(true)
   const [primaryHovered, setPrimaryHovered] = useState(false)
   const hoverGuard = useRef({ locked: false, closing: false })
-  const isChat = page === "chat"
+  const isChat = navigation ? !!navigation.secondary : page === "chat"
   const primaryOpen = compact ? false : classic ? navigationOpen : !isChat || primaryHovered
   const rail = !primaryOpen
+  function closePrimaryForNavigation(secondary: boolean) {
+    hoverGuard.current = {
+      locked: secondary,
+      closing: secondary && primaryOpen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    }
+    setPrimaryHovered(false)
+  }
   function follow(event: MouseEvent<HTMLElement>, target: V2Page) {
     if (
       event.button !== 0 ||
@@ -142,12 +170,7 @@ export function V2Shell({
     )
       return
     event.preventDefault()
-    hoverGuard.current = {
-      locked: target === "chat",
-      closing: target === "chat" && primaryOpen &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    }
-    setPrimaryHovered(false)
+    closePrimaryForNavigation(target === "chat")
     onNavigate(target)
   }
   return (
@@ -155,7 +178,7 @@ export function V2Shell({
       <SidebarProvider
         open={primaryOpen}
         onOpenChange={classic ? setNavigationOpen : undefined}
-        className={`v2-shell ${compact ? "v2-shell--compact" : ""} ${classic ? "v2-shell--classic" : ""} ${classic && !navigationOpen ? "v2-shell--navigation-hidden" : ""}`}
+        className={`v2-shell ${navigation?.className ?? ""} ${compact ? "v2-shell--compact" : ""} ${classic ? "v2-shell--classic" : ""} ${classic && !navigationOpen ? "v2-shell--navigation-hidden" : ""}`}
         style={
           {
             "--sidebar-width": classic ? "240px" : "280px",
@@ -198,17 +221,17 @@ export function V2Shell({
                   />
               </div>
             </div>
-            <nav aria-label={`${prototypeVersionLabels[version]}主导航`} className="v2-main-nav">
+            <nav aria-label={navigation ? "最终版本主导航" : `${prototypeVersionLabels[version]}主导航`} className="v2-main-nav">
               <SidebarMenu className="gap-1">
-                {mainMenu.map((item, index) => {
+                {(navigation?.items ?? mainMenu).map((item, index) => {
                   const target = "page" in item ? item.page : undefined
-                  const selected = target === page
+                  const selected = navigation ? navigation.active === item.id : target === page
                   const label = compact
                     ? (isChat
                       ? ["工作台", "芊芊AI", "社媒", "素材", "获客", "经营", "套餐"]
                       : ["工作台", "芊芊AI", "社媒运营", "内容素材", "智能获客", "客户经营", "套餐中心"])[index]
                     : item.label
-                  const icon = item.icon
+                  const icon = selected && item.activeIcon ? item.activeIcon : item.icon
                   const button = (
                     <SidebarMenuButton
                       className="v2-menu-button"
@@ -221,9 +244,10 @@ export function V2Shell({
                           />
                         ) : undefined
                       }
-                      onClick={
-                        target ? (event) => follow(event, target) : undefined
-                      }
+                      onClick={navigation ? () => {
+                        closePrimaryForNavigation(item.id !== "home")
+                        navigation.onSelect(item.id!)
+                      } : target ? (event) => follow(event, target) : undefined}
                       onMouseEnter={() => {
                         if (version === "3" && isChat && rail && !hoverGuard.current.locked) {
                           setPrimaryHovered(true)
@@ -248,6 +272,7 @@ export function V2Shell({
                 })}
               </SidebarMenu>
             </nav>
+            {navigation?.footer}
           </Sidebar>
           <aside
             className="v2-agent-sidebar"
@@ -269,20 +294,20 @@ export function V2Shell({
                   </SidebarMenuButton>
                   </NavigationHint>
                 ) : (
-                  <h2 className="v2-agent-title">芊芊AI</h2>
+                  <h2 className="v2-agent-title">{navigation?.secondary?.title ?? "芊芊AI"}</h2>
                 )}
               </div>
               <SidebarMenu className="v2-agent-menu">
-                {agentMenu.map(([label, icon], index) => (
+                {(navigation?.secondary?.items ?? agentMenu).map(([label, icon], index) => (
                   <SidebarMenuItem key={label}>
                     <NavigationHint label={label} show={classic && rail && isChat} keepTrigger={classic}>
                     <SidebarMenuButton
                       className="v2-menu-button"
-                      isActive={index === 0}
+                      isActive={navigation?.secondary ? navigation.secondary.selected === label : index === 0}
                       aria-label={label}
-                      onClick={index === 0 ? onNewChat : undefined}
+                      onClick={navigation?.secondary ? () => navigation.secondary!.onSelect(label) : index === 0 ? onNewChat : undefined}
                     >
-                      <Glyph src={icon} />
+                      {typeof icon === "string" ? <Glyph src={icon} /> : icon}
                       <span>{label}</span>
                       {label === "插件中心" && (
                         <Glyph
@@ -309,7 +334,7 @@ export function V2Shell({
                   height={16}
                 />
               )}
-              <SidebarMenu className="v2-agent-menu">
+              {(!navigation?.secondary || navigation.secondary.showFirstTask) && <SidebarMenu className="v2-agent-menu">
                 <SidebarMenuItem>
                   <NavigationHint label="开始你的第一个任务" show={classic && rail && isChat} keepTrigger={classic}>
                   <SidebarMenuButton
@@ -324,11 +349,13 @@ export function V2Shell({
                   </SidebarMenuButton>
                   </NavigationHint>
                 </SidebarMenuItem>
-              </SidebarMenu>
+              </SidebarMenu>}
           </aside>
         </div>
         <div className="v2-main">
+          {navigation?.decoration}
           <header className="v2-topbar">
+            {navigation?.header ?? <>
             {classic && <NavigationToggle />}
             <div className="v2-header-actions">
               {versionControl}
@@ -377,13 +404,20 @@ export function V2Shell({
                 </TooltipContent>
               </Tooltip>
             </div>
+            </>}
           </header>
-          <main
-            className={`v2-page-content ${isChat ? "v2-page-content--chat" : ""}`}
+          <PageScrollArea as="main" overlay={navigation?.overlayScroll}
+            className={`v2-page-content ${page === "chat" ? "v2-page-content--chat" : ""}`}
             key={page}
+            onMount={navigation?.decoration ? (node) => {
+              node?.closest<HTMLElement>(".v2-main")?.style.setProperty("--page-scroll-top", `${node.scrollTop}px`)
+            } : undefined}
+            onScroll={navigation?.decoration ? (event) => {
+              event.currentTarget.closest<HTMLElement>(".v2-main")?.style.setProperty("--page-scroll-top", `${event.currentTarget.scrollTop}px`)
+            } : undefined}
           >
             {children}
-          </main>
+          </PageScrollArea>
         </div>
       </SidebarProvider>
     </TooltipProvider>

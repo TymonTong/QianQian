@@ -31,7 +31,7 @@ export function ExpertDirectory({
   finalFocus: ComponentProps<typeof DialogContent>["finalFocus"]
 }) {
   const filtered = expertDirectory.filter((expert) =>
-    expert.role.includes(search.trim())
+    `${expert.name}${expert.role}`.toLowerCase().includes(search.trim().toLowerCase())
   )
   return (
     <DialogContent
@@ -83,7 +83,7 @@ export function ExpertDirectory({
                     <span className="sr-only">
                       <RadioGroupItem
                         value={expert.id}
-                        aria-label={expert.role}
+                        aria-label={`${expert.name}，${expert.role}`}
                       />
                     </span>
                     <img
@@ -99,7 +99,7 @@ export function ExpertDirectory({
                           {expert.role}
                         </span>
                         <span className="text-xs leading-4 whitespace-nowrap text-primary">
-                          @芊芊
+                          @{expert.name}
                         </span>
                       </div>
                       <span className="truncate text-xs leading-4 font-normal text-muted-foreground">

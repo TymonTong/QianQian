@@ -6,12 +6,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-export type PrototypeVersion = "1" | "2" | "3" | "4"
+export type PrototypeVersion = "1" | "2" | "3" | "4" | "5"
 export const prototypeVersionLabels: Record<PrototypeVersion, string> = {
   "1": "初始优化版",
   "2": "版本1",
   "3": "版本2",
   "4": "版本3",
+  "5": "最终版本",
 }
 const versions = (Object.keys(prototypeVersionLabels) as PrototypeVersion[]).map((value) => ({
   value,
@@ -30,7 +31,7 @@ export function VersionSelect({
       items={versions}
       value={value}
       onValueChange={(next) => {
-        if (next === "1" || next === "2" || next === "3" || next === "4") onChange(next)
+        if (next === "1" || next === "2" || next === "3" || next === "4" || next === "5") onChange(next)
       }}
     >
       <SelectTrigger
