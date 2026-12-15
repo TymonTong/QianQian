@@ -178,10 +178,11 @@
 .final-quick-item { white-space:normal; }
 .final-quick-value { flex-wrap:wrap; min-width:0; }
 .final-quick-value > span { max-width:100%; overflow-wrap:anywhere; }
-.final-shell .v2-conversation { min-width:0; }
+.final-shell .v2-conversation { min-width:0; display:flex; flex-direction:column; overflow:hidden; }
 .final-shell .v2-messages { width:min(960px,calc(100% - 96px)); }
-.final-shell .v2-conversation-composer { width:min(960px,calc(100% - 96px)); }
+.final-shell .v2-conversation-composer { position:relative; bottom:auto; left:auto; transform:none; flex-shrink:0; width:min(960px,calc(100% - 96px)); margin:0 auto 16px; }
 .final-shell .v2-conversation-composer .v2-composer { width:100%; }
+.final-shell .v2-conversation-composer .v2-composer-toolbar { position:absolute; left:9px; right:9px; bottom:9px; width:auto; }
 .final-shell .v2-user-message { max-width:100%; overflow-wrap:anywhere; }
 .final-shell .v2-generation-settings { max-width:100%; }
 @media (width < 1480px) {
@@ -198,7 +199,7 @@
   .final-role-hover[data-expanded=true] { max-width:calc(100cqw - 114px); }
   .final-role-hover[data-expanded=true] .final-role-options { overflow-x:auto; overflow-y:hidden; }
   .final-shell .v2-messages { width:calc(100% - 48px); transform:none; }
-  .final-shell .v2-conversation-composer { width:calc(100% - 48px); left:50%; }
+  .final-shell .v2-conversation-composer { width:calc(100% - 48px); }
 }
 
 .final-aigc-content { padding:0 24px; display:flex; flex-direction:column; gap:24px; min-width:0; }
@@ -234,6 +235,9 @@
 .final-shell .v2-composer[data-uploads=true] .v2-composer-body { position:relative; flex:none; }
 .final-shell .v2-composer[data-uploads=true] .v2-input-textarea { height:var(--composer-text-height,32px); min-height:32px; max-height:252px; padding-block:4px; font-size:16px; line-height:24px; field-sizing:fixed; overflow-y:auto; flex:none; }
 .final-shell .v2-composer[data-uploads=true] .v2-suggested-placeholder { top:calc(4px + var(--composer-attachment-height,0px)); left:6px; right:6px; }
+.final-shell .v2-conversation-composer .v2-composer[data-uploads=true] .v2-composer-field { overflow:hidden; }
+.final-shell .v2-conversation-composer .v2-composer[data-uploads=true] .v2-composer-body { position:absolute; left:9px; right:9px; bottom:57px; width:auto; }
+.final-shell .v2-conversation-composer .v2-composer[data-uploads=true] .v2-input-textarea { transition:height 160ms ease; }
 .final-shell .final-floating-composer .v2-composer[data-uploads=true] .v2-composer-field { height:calc(var(--composer-expanded-height,100px) + (40px - var(--composer-expanded-height,100px)) * var(--dock-progress)); transition:height 80ms ease,border-color 150ms; }
 .final-shell .final-floating-composer .v2-composer[data-uploads=true] .v2-input-textarea { height:calc(var(--composer-text-height,32px) + (32px - var(--composer-text-height,32px)) * var(--dock-progress)); }
 .final-shell .final-floating-composer .v2-composer[data-uploads=true] .v2-suggested-placeholder { top:calc(4px + var(--composer-attachment-height,0px) * (1 - var(--dock-progress))); left:calc(6px + 33px * var(--dock-progress)); right:calc(6px + 34px * var(--dock-progress)); }
@@ -255,7 +259,7 @@
 .final-shell .composer-attachment-remove { position:absolute; top:-6px; right:-6px; width:24px; height:24px; border-radius:999px; padding:0; background:var(--muted-foreground); color:var(--background); }
 .final-shell .composer-attachment-remove:hover { background:var(--foreground); }
 .final-floating-composer[data-docked=true] .composer-attachments { visibility:hidden; pointer-events:none; }
-.final-shell .v2-message-scroll { padding-bottom:calc(var(--conversation-composer-height,100px) + 40px); }
-@media(prefers-reduced-motion:reduce) { .final-shell .v2-composer[data-uploads=true] .v2-composer-field { transition:none; } }
+.final-shell .v2-message-scroll { padding-bottom:24px; }
+@media(prefers-reduced-motion:reduce) { .final-shell .v2-composer[data-uploads=true] .v2-composer-field,.final-shell .v2-conversation-composer .v2-input-textarea { transition:none; } }
 .composer-attachment-remove { opacity:0; pointer-events:none; transition:opacity 150ms; }
 .composer-attachment:hover .composer-attachment-remove,.composer-attachment:focus-within .composer-attachment-remove { opacity:1; pointer-events:auto; }

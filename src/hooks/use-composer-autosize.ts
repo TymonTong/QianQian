@@ -11,13 +11,27 @@ export function useComposerAutosize(
     if (!enabled) return
     const root = rootRef.current!
     const textarea = textareaRef.current!
+    const mirror = document.createElement("textarea")
+    mirror.tabIndex = -1
+    mirror.setAttribute("aria-hidden", "true")
+    mirror.style.cssText =
+      "position:fixed;left:-10000px;top:0;height:0;min-height:0;max-height:none;visibility:hidden;overflow:hidden;pointer-events:none;field-sizing:fixed;"
+    document.body.appendChild(mirror)
     function measure() {
-      textarea.style.height = "0px"
+      const styles = getComputedStyle(textarea)
+      mirror.style.width = styles.width
+      mirror.style.boxSizing = styles.boxSizing
+      mirror.style.font = styles.font
+      mirror.style.letterSpacing = styles.letterSpacing
+      mirror.style.padding = styles.padding
+      mirror.style.border = styles.border
+      mirror.style.whiteSpace = styles.whiteSpace
+      mirror.style.overflowWrap = styles.overflowWrap
+      mirror.value = draft
       const textHeight = Math.min(
         252 - (hasAttachments ? 72 : 0),
-        Math.max(32, textarea.scrollHeight)
+        Math.max(32, mirror.scrollHeight)
       )
-      textarea.style.removeProperty("height")
       const fieldHeight = 68 + textHeight + (hasAttachments ? 72 : 0)
       root.style.setProperty("--composer-text-height", `${textHeight}px`)
       root.style.setProperty("--composer-expanded-height", `${fieldHeight}px`)
@@ -25,12 +39,6 @@ export function useComposerAutosize(
         "--composer-attachment-height",
         hasAttachments ? "72px" : "0px"
       )
-      root
-        .closest<HTMLElement>(".v2-conversation")
-        ?.style.setProperty(
-          "--conversation-composer-height",
-          `${fieldHeight}px`
-        )
     }
     measure()
     let previousWidth = textarea.clientWidth
@@ -41,6 +49,9 @@ export function useComposerAutosize(
       }
     })
     observer.observe(textarea)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      mirror.remove()
+    }
   }, [rootRef, textareaRef, enabled, draft, hasAttachments])
 }
