@@ -32,6 +32,7 @@ const getPage = (): Page => {
 export default function App() {
   const [page, setPage] = useState<Page>(getPage)
   const [version, setVersion] = useState<PrototypeVersion>(getVersion)
+  const [versionVisit, setVersionVisit] = useState(0)
   useEffect(() => {
     const onPop = () => {
       setPage(getPage())
@@ -55,8 +56,9 @@ export default function App() {
     setPage(next)
   }
   function changeVersion(next: PrototypeVersion) {
-    const target = next !== "1" && page === "chat2" ? "chat" : page
-    updateAddress(target, next)
+    const target = next === "5" ? "dashboard" : next !== "1" && page === "chat2" ? "chat" : page
+    if (target !== page || next !== version) updateAddress(target, next)
+    setVersionVisit((visit) => visit + 1)
     setPage(target)
     setVersion(next)
   }
@@ -66,6 +68,7 @@ export default function App() {
   if (version !== "1")
     return (
       <Suspense
+        key={versionVisit}
         fallback={
           <div className="flex h-screen items-center justify-center">
             <div className="w-96 space-y-4">
@@ -92,7 +95,7 @@ export default function App() {
       </Suspense>
     )
   return (
-    <AppShell page={page} onNavigate={navigate} versionControl={versionControl}>
+    <AppShell key={versionVisit} page={page} onNavigate={navigate} versionControl={versionControl}>
       {page === "dashboard" ? (
         <DashboardPage />
       ) : (

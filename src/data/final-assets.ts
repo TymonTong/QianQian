@@ -1,6 +1,7 @@
 // Static exports for the final prototype. All icon pairs come from the supplied state reference.
 const base = `${import.meta.env.BASE_URL}assets/final/`
 export const finalAssets = {
+  creditsIcon: `${base}credits-sparkle.svg`,
   compactSendIcon: `${base}538a4e56999253f0.svg`,
   gradientMotion: `${base}top-glow-flow.svg`,
   imgHugeiconsStrokeRoundedShoppingShoppingBag02: `${base}cf7b83643a9a6cb8.svg`,

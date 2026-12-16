@@ -26,6 +26,9 @@ export default function FinalPrototype({ page, onNavigate, versionControl }: {
   const [conversation, setConversation] = useState(0)
   const [activeExpert, setActiveExpert] = useState<ExpertId>("market")
   const [prompt, setPrompt] = useState("我要生成一张鞋子的产品图")
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
+  const [step, setStep] = useState<number | null>(page === "dashboard" ? 0 : null)
+  const guideStep = page === "dashboard" && section === "home" ? step : null
   function switchSection(next: FinalModule) {
     setSection(next)
     if (next === "home") {
@@ -35,12 +38,16 @@ export default function FinalPrototype({ page, onNavigate, versionControl }: {
     if (next === "ai" && page !== "chat") onNavigate("chat")
   }
   return (
-    <div className="final-viewport">
+    <div className="final-viewport" ref={setViewport}>
     <FinalShell
       page={page}
       section={section}
       selections={selections}
       onSection={switchSection}
+      onShowGuide={() => {
+        if (section !== "home" || page !== "dashboard") switchSection("home")
+        setStep(0)
+      }}
       onSelect={(label) => {
         setSelections((value) => ({ ...value, [section]: label }))
         if (section === "ai" && label === "新聊天") setConversation((value) => value + 1)
@@ -56,6 +63,10 @@ export default function FinalPrototype({ page, onNavigate, versionControl }: {
         }} />
       ) : (
         <FinalDashboard
+          guideStep={guideStep}
+          guideViewport={viewport}
+          onGuideStep={setStep}
+          onGuideClose={() => setStep(null)}
           expertId={activeExpert}
           onExpertChange={setActiveExpert}
           onOpenModule={switchSection}

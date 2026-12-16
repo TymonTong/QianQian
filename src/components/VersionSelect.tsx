@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import {
   Select,
   SelectContent,
@@ -26,11 +27,17 @@ export function VersionSelect({
   value: PrototypeVersion
   onChange: (value: PrototypeVersion) => void
 }) {
+  const changed = useRef(false)
   return (
     <Select
       items={versions}
       value={value}
+      onOpenChange={(open, details) => {
+        if (open) changed.current = false
+        else if (details.reason === "item-press" && !changed.current) onChange(value)
+      }}
       onValueChange={(next) => {
+        changed.current = true
         if (next === "1" || next === "2" || next === "3" || next === "4" || next === "5") onChange(next)
       }}
     >

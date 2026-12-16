@@ -11,12 +11,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 const base = `${import.meta.env.BASE_URL}assets/final/`
 
 
-export function FinalRoleSwitcher({ playback, value, onValueChange }: {
+export function FinalRoleSwitcher({ playback, value, onValueChange, previewCards = false }: {
   playback: number
   value: ExpertId
   onValueChange: (id: ExpertId) => void
+  previewCards?: boolean
 }) {
-  const [expanded, setExpanded] = useState(false)
+  const [cardsOpen, setExpanded] = useState(false)
+  const expanded = cardsOpen || previewCards
   const [dialogOpen, setDialogOpen] = useState(false)
   const [draft, setDraft] = useState(value)
   const [search, setSearch] = useState("")

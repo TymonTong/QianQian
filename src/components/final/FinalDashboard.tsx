@@ -4,14 +4,16 @@ import { Image02Icon } from "@hugeicons/core-free-icons"
 import { assets } from "@/data/assets"
 import { v2Assets as a } from "@/data/v2-assets"
 import { finalAssets as f } from "@/data/final-assets"
-import { finalChannels, finalConclusions, type FinalModule } from "@/data/final-navigation"
+import { finalChannels, finalConclusions, finalMetrics, type FinalModule } from "@/data/final-navigation"
 import type { ExpertId } from "@/data/experts"
 import { presetPeriod } from "@/data/dashboard-mock"
 import { expertPrompts } from "@/data/home-prompts"
 import { ExpertSelect } from "@/components/ExpertSelect"
 import { AigcContentDashboard } from "./AigcContentDashboard"
+import { DataCockpit } from "./DataCockpit"
 import { FinalRoleSwitcher } from "./FinalRoleSwitcher"
 import { FinalFloatingComposer } from "./FinalFloatingComposer"
+import { WorkbenchGuide } from "./WorkbenchGuide"
 import { Glyph } from "@/components/v2/V2Shared"
 import { DateRangeFilter } from "@/components/DateRangeFilter"
 import { Button } from "@/components/ui/button"
@@ -20,12 +22,6 @@ import { Badge } from "@/components/ui/badge"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "@/components/ui/table"
 
-const metrics = [
-  { name: "新增线索", value: 8, unit: "条", difference: 2, previous: 6, down: false },
-  { name: "新增客户", value: 2, unit: "家", difference: 1, previous: 1, down: false },
-  { name: "新增商机", value: 3, unit: "个", difference: 8, previous: 11, down: true },
-  { name: "新增询盘", value: 5, unit: "条", difference: 1, previous: 4, down: false },
-]
 const shortcuts = [
   { label: "生成报表", icon: a.shortcuts.imgHugeiconsStrokeRoundedFilesNote },
   { label: "数据分析", icon: a.shortcuts.imgHugeiconsStrokeRoundedChartsChartNoAxesCombined },
@@ -71,15 +67,21 @@ function Advice() {
   )
 }
 
-export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExpertChange }: {
+export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExpertChange, guideStep, guideViewport, onGuideStep, onGuideClose }: {
   playback: number
   onSend: (value: string) => void
   onOpenModule: (section: FinalModule) => void
   expertId: ExpertId
   onExpertChange: (id: ExpertId) => void
+  guideStep: number | null
+  guideViewport: HTMLDivElement | null
+  onGuideStep: (step: number) => void
+  onGuideClose: () => void
 }) {
+  const [cockpitOpen, setCockpitOpen] = useState(false)
   const [draft, setDraft] = useState("")
   const role = expertId
+  const showOverview = role !== "content" || (guideStep !== null && guideStep >= 2)
   const setRole = onExpertChange
   const [roleFading, setRoleFading] = useState(false)
   const [directSwitch, setDirectSwitch] = useState(0)
@@ -103,7 +105,7 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
     <div className="final-dashboard">
       <section className="v2-dashboard-hero" aria-label="芊芊工作助手">
         <div className="final-role-transition" data-fading={roleFading} data-direct={directSwitch > 0}>
-          <FinalRoleSwitcher key={directSwitch} playback={playback} value={role} onValueChange={setRole} />
+          <FinalRoleSwitcher key={directSwitch} playback={playback} value={role} onValueChange={setRole} previewCards={guideStep === 1} />
         </div>
         <FinalFloatingComposer home expertId={role} onSend={onSend} value={draft} onValueChange={setDraft}
           suggestions={expertPrompts[role]}
@@ -116,21 +118,23 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
           </Button>)}
         </div>
       </section>
-      {role === "content" ? <AigcContentDashboard /> : <div className="final-dashboard-grid">
+      {role === "content" && <div hidden={showOverview}><AigcContentDashboard /></div>}
+      {showOverview && <div className="final-dashboard-grid">
         <div className="final-primary-column">
           <Card className="final-card final-data">
             <div className="final-card-heading">
               <h2>数据大盘</h2>
-              <Button variant="ghost" size="xs" onClick={() => document.getElementById("final-conversion")?.scrollIntoView({ behavior: "smooth" })}>
-                查看全部数据<Glyph src={a.chartHeader.imgHugeiconsStrokeRoundedArrowsArrowUpRight01} size={12} />
-              </Button>
+              <DataCockpit period={period} factor={factor} open={cockpitOpen} onOpenChange={(open) => {
+                setCockpitOpen(open)
+                if (!open && guideStep === 3) onGuideStep(4)
+              }} />
             </div>
             <div className="final-data-filter">
               <DateRangeFilter label="最终版数据大盘时间范围" value={period} onChange={setPeriod} />
               <span>数据更新时间 12/10 08:32</span>
             </div>
             <div className="final-metrics">
-              {metrics.map((item) => (
+              {finalMetrics.map((item) => (
                 <div className="final-metric" key={item.name}>
                   <h3>{item.name}</h3>
                   <div className="final-metric-value"><strong>{Math.round(item.value * factor)}</strong><span>{item.unit}</span></div>
@@ -198,6 +202,8 @@ export function FinalDashboard({ playback, onSend, onOpenModule, expertId, onExp
           </Card>
         </div>
       </div>}
+      {guideViewport && guideStep !== null && <WorkbenchGuide viewport={guideViewport} step={guideStep} onStep={onGuideStep}
+        onClose={onGuideClose} cockpitOpen={cockpitOpen} onOpenCockpit={() => setCockpitOpen(true)} />}
     </div>
   )
 }

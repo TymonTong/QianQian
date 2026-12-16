@@ -30,6 +30,13 @@ export const finalSecondaryIcons = {
 
 export type FinalModule = (typeof finalNavigation)[number]["id"]
 
+export const finalMetrics = [
+  { name: "新增线索", value: 8, unit: "条", difference: 2, previous: 6, down: false },
+  { name: "新增客户", value: 2, unit: "家", difference: 1, previous: 1, down: false },
+  { name: "新增商机", value: 3, unit: "个", difference: 8, previous: 11, down: true },
+  { name: "新增询盘", value: 5, unit: "条", difference: 1, previous: 4, down: false },
+] as const
+
 export const finalChannels = [
   { name: "TikTok", posts: 14, interactions: 295, inquiries: 2, change: "上周同期 2", rate: "1.4", leads: 1, conversion: "50%", tone: "neutral" },
   { name: "Instagram", posts: 14, interactions: 270, inquiries: 3, change: "上周同期 1", rate: "2.1", leads: 1, conversion: "33%", tone: "up" },

@@ -20,12 +20,13 @@ const aiMenu = [
   ["记忆", a.chat.imgHugeiconsStrokeRoundedEducationBrain01],
 ] as const
 
-export function FinalShell({ page, section, selections, onSection, onSelect, versionControl, children }: {
+export function FinalShell({ page, section, selections, onSection, onSelect, onShowGuide, versionControl, children }: {
   page: "dashboard" | "chat"
   section: FinalModule
   selections: Partial<Record<FinalModule, string>>
   onSection: (section: FinalModule) => void
   onSelect: (label: string) => void
+  onShowGuide: () => void
   versionControl: ReactNode
   children: ReactNode
 }) {
@@ -58,7 +59,7 @@ export function FinalShell({ page, section, selections, onSection, onSelect, ver
             </Tooltip>
             <div className="final-footer-actions">
               <IconAction label="通知" src={a.header.imgHugeiconsStrokeRoundedCommunicationBell} />
-              <IconAction label="帮助中心" src={a.header.imgHugeiconsStrokeRoundedDesignCircleQuestionMark} />
+              <IconAction label="工作台新手引导" onClick={onShowGuide} src={a.header.imgHugeiconsStrokeRoundedDesignCircleQuestionMark} />
             </div>
           </div>
         ),
@@ -71,12 +72,14 @@ export function FinalShell({ page, section, selections, onSection, onSelect, ver
         header: (
           <>
             {versionControl}
-            <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" className="final-credits" />} aria-label="AI积分 21153">
-                <Glyph src={a.header.imgHugeiconsStrokeRoundedDevelopmentSparkle} /><span>21153</span>
-              </TooltipTrigger>
-              <TooltipContent>AI积分：21153</TooltipContent>
-            </Tooltip>
+            <div className="final-credits">
+              <Tooltip>
+                <TooltipTrigger render={<Button variant="ghost" className="final-credits-button" />} aria-label="AI积分 21,153">
+                  <Glyph src={f.creditsIcon} /><span>21,153</span>
+                </TooltipTrigger>
+                <TooltipContent>AI积分：21,153</TooltipContent>
+              </Tooltip>
+            </div>
           </>
         ),
       }}

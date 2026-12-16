@@ -1,0 +1,51 @@
+.workbench-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  touch-action: none;
+}
+.workbench-guide-spot {
+  position: absolute;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--primary), 0 0 0 200vmax rgb(10 24 26 / 52%);
+}
+.workbench-guide-position {
+  z-index: 71;
+}
+.workbench-guide-hit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; }
+.workbench-guide-copy .workbench-guide-link { display: inline; height: auto; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.workbench-guide-card {
+  width: min(340px, calc(100vw - 24px));
+  padding: 18px 20px 16px;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 15%);
+  outline: none;
+}
+.workbench-guide-heading, .workbench-guide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workbench-guide-heading h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+.workbench-guide-heading > span {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.workbench-guide-copy [data-slot=popover-description] { margin-top: 8px; font-size: 14px; line-height: 22px; color: var(--popover-foreground); }
+.workbench-guide-actions { margin-top: 16px; }
+.workbench-guide-actions > :first-child { margin-left: -8px; margin-right: auto; }
+.workbench-guide-arrow { width: 10px; height: 10px; rotate: 45deg; background: var(--popover); }
+.workbench-guide-arrow[data-side=bottom] { top: -5px; }
+.workbench-guide-arrow[data-side=top] { bottom: -5px; }
+.workbench-guide-arrow[data-side=right] { left: -5px; }
+.workbench-guide-arrow[data-side=left] { right: -5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .workbench-guide-copy { animation: guide-copy-in 150ms ease-out; }
+  @keyframes guide-copy-in { from { opacity: 0; } to { opacity: 1; } }
+}
